@@ -2,7 +2,7 @@
 
 > يارب نعدي والزمالك ياخد السادسه
 
-GitHub Pages-ready static website with 10 lessons (rules & formulas + digital quizzes), 83 quiz questions, three past-exam selections, and two mock exams. Math formulas are **native MathML text**, not pictures. No build system or external dependencies.
+GitHub Pages-ready static website with 10 lessons (rules & formulas + digital quizzes), 83 quiz questions, three past-exam selections, and two mock exams. Math formulas are **native MathML text**, not pictures. Integral signs and upper/lower bounds are set using real mathematical layout rather than Unicode superscript strings. All 83 answer keys have been rebalanced across A–D without changing the correct answer text; legacy saved picks are migrated automatically. No build system or external dependencies.
 
 ## Deploy with GitHub Pages
 
@@ -30,3 +30,14 @@ normal-one/
 To use locally, double-click `index.html` in a modern browser. Do not move `index.html` away from the `assets` folder.
 
 Student scores are stored in browser local storage, separately on each browser/device. No account synchronization.
+
+## Formula-display improvements
+
+- Large formulas use dedicated single-column cards and horizontal scrolling on narrow screens rather than shrinking or overlapping.
+- Integrals in questions, options, explanations, and rule text use native selectable MathML with the bounds above and below each integral.
+- Works in current versions of Chrome, Edge, and Firefox. No images, paid services, or third-party CDN scripts are required.
+- If a long equation does not fit your screen, scroll left/right **inside its formula card**.
+
+## Answer distribution and scoring
+
+All 83 questions keep their original mathematically correct answer **text**, but the A/B/C/D positions are now balanced (A:21, B:21, C:21, D:20). Every quiz, past paper and mock exam was checked by automatically selecting all correct options and verifying a 100% grade. Existing saved answers from the original site's A-D order are converted to the new order when opened.
