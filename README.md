@@ -41,7 +41,7 @@ Student scores are stored in browser local storage, separately on each browser/d
 
 ## Answer distribution and scoring
 
-All 83 questions keep their original mathematically correct answer **text**, but the A/B/C/D positions are now balanced (A:21, B:21, C:21, D:20). Every quiz, past paper and mock exam was checked by automatically selecting all correct options and verifying a 100% grade. Existing saved answers from the original site's A-D order are converted to the new order when opened.
+All 83 questions keep their original mathematically correct answer **text**, but the A/B/C/D positions are now balanced (A:21, B:21, C:21, D:20). The correct-answer texts and their answer positions are retained unchanged by the instant-feedback update. Existing saved answers from the original site's A-D order are converted to the new order when opened.
 
 ## Coverage update — 22 December 2026
 
@@ -51,4 +51,8 @@ Compared the uploaded **Section 1, Weeks 1–8, and midterm summary** (41 scanne
 
 ## Lesson quizzes: past exams only — 22 December 2026
 
-The quiz after each lesson now filters for questions attributed to digitized past exam papers (`q.paper`). No source-derived lecture or sheet questions appear after a lesson, although 97 of them remain in the database for the separate mock-exam practice section. Formula sheets and the existing past exams/mock exams have not been removed. Every lesson has at least one prior-exam question, with distribution from 1 to 13 questions per lesson. Previously submitted lesson-only attempts are marked unsubmitted once because their original scope contained extra questions; saved answers on exam-sourced questions are retained.
+The quiz after each lesson now filters for questions attributed to digitized past exam papers (`q.paper`). No source-derived lecture or sheet questions appear after a lesson, although 97 of them remain in the database for the separate mock-exam practice section. Formula sheets and the existing past exams/mock exams have not been removed. Every lesson has at least one prior-exam question, with distribution from 1 to 13 questions per lesson. Legacy lesson-only attempts are migrated once because their original scope contained extra questions; saved answers on exam-sourced questions are retained.
+
+## Instant feedback update (22 December 2026)
+
+Quizzes now grade each choice immediately. The right answer and explanation appear beside that question; the selected question locks after the first choice. A live score is updated without a Submit button, and the final percentage is displayed automatically when all questions are answered. Click **Try again** to restart. Applies to lesson quizzes, digitized past papers and mock exams, while the exam-only source restriction on lesson quizzes is retained.

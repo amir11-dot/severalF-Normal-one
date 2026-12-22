@@ -61,3 +61,12 @@
 
 /* Notes-to-lesson provenance for the updated uploaded source pack */
 .source-notes{margin-top:8px!important;font-size:11.5px!important;color:#566783!important;line-height:1.6}.rule-origin{display:block;margin-top:7px;color:#7967a6;font-size:10px;letter-spacing:.1px}.rule-row .rule-origin{font-weight:600}.formula-view math{max-width:none;flex:none;font-size:1.08rem}.formula-view mtext{font-family:inherit}.source-tag{max-width:56%;text-align:right;overflow-wrap:anywhere}.rule-row span{min-width:0;overflow-wrap:anywhere}@media (max-width:680px){.source-tag{max-width:52%}.formula-view math{font-size:.98rem}}
+
+/* Instant-answer grading: correct option is visible as soon as a question is answered. */
+.choice.locked{cursor:default}
+.choice.locked input{cursor:default}
+.choice.correct{border-color:#3d9b72;background:#e5f8ef}
+.choice.wrong{border-color:#d8727f;background:#fff0f2}
+.question-card:has(.result-explain){border-color:#d6dfeb}
+#grade-container:not(:empty){margin-top:22px}
+#grade-container .result-panel{margin-bottom:0}

@@ -10,7 +10,7 @@ PUBLISH LIVE:
 Visit https://app.netlify.com/drop and upload this ZIP or the extracted folder.
 Your host will provide a public URL after upload; it has not been published by ChatGPT.
 
-Each quiz reveals scores, correct answers and explanations only after submission.
+Each option is checked instantly: correct/incorrect, correct choice and explanation are shown immediately. The score updates automatically; no Submit button is required.
 Browser storage keeps your results on that browser/device. No login or server-side sync.
 
 Updated from Section 1 and Week 1–8 source PDFs, 64 new MCQs; see CONTENT_COVERAGE.md.
