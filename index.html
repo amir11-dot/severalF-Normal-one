@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#121b32">
-<meta name="description" content="Normal One: Several Variables lecture rules, exam-only lesson quizzes, a searchable 147-question bank, and instant corrections.">
+<meta name="description" content="Normal One: Several Variables lecture rules, exam-only lesson quizzes, a professional customizable question bank, personal bookmarks, custom practice sets, and instant corrections.">
 <title>Normal One — Several Variables</title>
 <style>
 :root{--ink:#162137;--muted:#69778d;--line:#e5eaf2;--bg:#f5f7fb;--purple:#6d52d9;--deep:#141c30;--ok:#14795b;--bad:#bd4b59;--faint:#f0edff}
@@ -91,6 +91,134 @@
 @media(max-width:1100px){.bank-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.bank-hero{padding:24px 20px;gap:12px}.bank-hero h1{font-size:28px}.bank-hero-total{min-width:78px;padding:12px}.bank-hero-total strong{font-size:28px}.bank-filter-grid{grid-template-columns:1fr}.bank-promo{display:block;padding:19px}.bank-promo-cta{display:inline-block;margin-top:12px}.bank-stats{gap:8px}.bank-stats article{padding:13px}.bank-stats article strong{font-size:21px}.bank-pagination .btn{padding:8px 9px;font-size:10px}.bank-results-head h2{font-size:19px}}
 
+/* === Normal One | Question Bank Pro — clean, responsive study workspace === */
+.qb-top-banner{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:18px;background:radial-gradient(circle at 96% -10%,#7564b7 0,transparent 45%),linear-gradient(121deg,#171c34 0%,#292449 56%,#423778 100%);color:#fff;border-radius:20px;padding:32px 36px 28px;margin-bottom:18px;box-shadow:0 12px 30px #20233c16}
+.qb-top-banner:after{content:"";position:absolute;right:19%;bottom:-110px;width:200px;height:200px;border:1px solid #ffffff16;border-radius:50%;pointer-events:none}
+.qb-eyebrow{display:block;color:#bbaced;font-size:10px;font-weight:850;letter-spacing:1.7px}
+.qb-top-banner h1{font-size:38px;line-height:1.12;letter-spacing:-1.7px;margin:8px 0 11px;font-weight:840}
+.qb-top-banner h1 em{font-style:normal;color:#b9adff}
+.qb-top-banner p{color:#dfddf4;font-size:12.4px;line-height:1.8;max-width:590px;margin:0}
+.qb-hero-tags{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:20px}
+.qb-hero-tags span{background:#ffffff14;border:1px solid #ffffff20;color:#f5f2ff;padding:5px 10px;border-radius:20px;font-size:10px;font-weight:750}
+.qb-hero-mark{position:relative;z-index:1;width:145px;min-width:145px;height:135px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffffff25,#ffffff08);border:1px solid #ffffff30;box-shadow:inset 0 1px #ffffff20;transform:rotate(-5deg)}
+.qb-hero-mark>span{font-size:69px;line-height:1;font-weight:900;letter-spacing:-7px;color:white}
+.qb-hero-mark>span span{color:#ad9cff}
+.qb-hero-mark small{font-size:8px;font-weight:800;letter-spacing:1.1px;color:#e3dbff}
+.qb-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+.qb-kpis article{min-width:0;border:1px solid #e0e5ef;border-radius:14px;background:white;padding:17px 18px;box-shadow:0 4px 15px #171d3206}
+.qb-kpis article>span{display:block;font-size:10px;color:#65718a;font-weight:800;margin-bottom:8px;letter-spacing:.1px}
+.qb-kpis strong{display:block;color:#202645;font-size:26px;line-height:1.25;font-weight:860;letter-spacing:-.7px}
+.qb-kpis small{display:block;margin-top:6px;color:#8590a4;font-size:10px}
+.qb-kpis .progress-track{background:#ebeaf5;margin-top:12px;height:5px;border-radius:8px}
+.qb-kpis .progress-track span{background:linear-gradient(90deg,#7864e9,#aa8cff)}
+.qb-workspace{display:grid;grid-template-columns:minmax(235px,275px) minmax(0,1fr);gap:18px;align-items:start}
+.qb-control-panel{min-width:0;background:white;border:1px solid #e0e5ef;border-radius:16px;overflow:hidden;box-shadow:0 6px 22px #171d3206}
+.qb-control-title{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:19px 19px 14px;border-bottom:1px solid #eff1f7}
+.qb-control-title small{font-size:9px;letter-spacing:1.1px;color:#8e91a5;font-weight:850}
+.qb-control-title h2{font-size:20px;letter-spacing:-.45px;margin:2px 0 0}
+.qb-control-title button{cursor:pointer;background:#f3f1fb;border:1px solid #e9e2fb;color:#6353a1;font-size:10px;padding:7px 9px;border-radius:8px;font-weight:800}
+.qb-control-body{display:flex;flex-direction:column;gap:19px;padding:18px 19px 20px}
+.qb-field{display:block;min-width:0}
+.qb-field>span,.qb-label-row>span{display:block;color:#38435a;font-weight:800;font-size:11px;margin-bottom:7px}
+.qb-field select,.qb-field input{width:100%;min-width:0;height:41px;border:1px solid #dfe4ef;background:#fff;color:#2a354d;border-radius:9px;font-size:11.5px;padding:9px 10px;outline:none;transition:border-color .18s,box-shadow .18s}
+.qb-field input:focus,.qb-field select:focus{border-color:#7966dc;box-shadow:0 0 0 3px #7a65e51e}
+.qb-field input::placeholder{color:#a0a8b8}
+.qb-label-row{display:flex;justify-content:space-between;align-items:baseline;gap:5px}
+.qb-label-row small{font-size:10px;color:#8b84a3;font-weight:650}
+.qb-topic-actions{display:flex;justify-content:space-between;gap:8px;margin:5px 0 9px}
+.qb-topic-actions button{border:0;background:transparent;color:#6d54cb;font-weight:800;padding:0;font-size:10px;cursor:pointer}
+.qb-topic-options{display:flex;flex-direction:column;gap:2px;border:1px solid #e9edf5;border-radius:10px;padding:6px;max-height:300px;overflow:auto;scrollbar-width:thin}
+.qb-topic-option{display:flex;align-items:center;gap:7px;min-height:32px;padding:4px 5px;border-radius:7px;cursor:pointer;font-size:10.5px;line-height:1.4;color:#46536c;transition:background .15s}
+.qb-topic-option:hover{background:#f6f4ff}
+.qb-topic-option input{width:14px;height:14px;margin:0;flex-shrink:0;accent-color:#7058d9}
+.qb-topic-index{font-size:9px;font-weight:850;color:#9182ba;flex:none}
+.qb-topic-option>span:nth-of-type(2){flex:1;min-width:0}
+.qb-topic-option small{color:#8793a6;min-width:18px;text-align:center;font-size:10px}
+.qb-toggle{display:flex;align-items:center;gap:11px;cursor:pointer;border:1px solid #e8e3f9;border-radius:10px;background:#f9f8ff;padding:11px 12px}
+.qb-toggle input{flex:none;width:16px;height:16px;accent-color:#6d58d1;margin:0}
+.qb-toggle span{display:grid;gap:0}
+.qb-toggle b{font-size:11px;color:#54448e}
+.qb-toggle small{font-size:10px;color:#867b9c}
+.qb-filter-footer{display:grid;gap:5px;border-top:1px solid #edf0f5;padding:14px 19px 18px}
+.qb-filter-footer button{font-size:10.5px;font-weight:730;cursor:pointer;border-radius:8px;padding:9px 11px;background:transparent;text-align:left}
+.qb-muted-btn{color:#6656a6;border:1px solid transparent}
+.qb-danger-btn{color:#aa5864;border:1px solid transparent}
+.qb-filter-footer button:hover{background:#f8f7fe}
+.qb-main{min-width:0}
+.qb-practice-builder{padding:18px 21px;background:linear-gradient(105deg,#fbfaff,#f3f0fe);border:1px solid #ddd7f7;border-radius:15px;margin-bottom:14px;box-shadow:0 5px 15px #53439a0a}
+.qb-builder-title{display:flex;align-items:center;gap:11px}
+.qb-builder-icon{display:grid;place-items:center;flex:none;width:42px;height:42px;background:#6855cd;color:white;border-radius:12px;font-size:21px}
+.qb-builder-title h2{font-size:17px;letter-spacing:-.3px;margin:0 0 3px;color:#27213f}
+.qb-builder-title p{margin:0;color:#77728e;font-size:11px;line-height:1.5}
+.qb-builder-row{display:flex;gap:10px;align-items:end;margin-top:15px}
+.qb-builder-row label{font-size:10px;font-weight:800;color:#615d79;display:grid;gap:5px;flex:1;min-width:0}
+.qb-builder-row select{min-height:40px;max-width:250px;width:100%;border:1px solid #dad4f2;border-radius:9px;padding:8px 10px;background:white;color:#2f2a4e;outline:none;font-size:12px}
+.qb-build-button{min-height:40px;background:#5f4ac3;color:white;border:1px solid #5f4ac3;padding:10px 19px;border-radius:9px;font-size:11px;font-weight:850;cursor:pointer;box-shadow:0 4px 12px #6c56cd24}
+.qb-build-button:hover{background:#4935b0}
+.qb-resume-link{display:inline-block;font-size:10.5px;font-weight:780;margin-top:10px;color:#614abe}
+.qb-quick-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px;flex-wrap:wrap}
+.qb-quick-row>div:first-child{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.qb-quick-row>div:first-child>span{font-size:9px;font-weight:900;letter-spacing:.8px;color:#818a9c;margin-right:4px}
+.qb-quick-row button{border:1px solid #e0e3ed;background:white;color:#59657c;font-size:10px;font-weight:770;padding:7px 10px;border-radius:8px;cursor:pointer}
+.qb-quick-row button:hover{border-color:#bdb1e9;color:#6348b6}
+.qb-view-switch{display:flex;border:1px solid #dce2ee;padding:3px;background:#edf0f5;border-radius:9px;gap:1px}
+.qb-view-switch button{border:none;background:transparent;padding:6px 9px;border-radius:7px}
+.qb-view-switch button.active{background:#fff;color:#5344aa;box-shadow:0 1px 5px #141c3017}
+.qb-results{min-width:0;background:white;border:1px solid #e1e5ef;border-radius:16px;padding:21px;box-shadow:0 6px 22px #171d3205}
+.qb-results-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.qb-results-overline{font-size:9px;letter-spacing:1.2px;font-weight:850;color:#9084b8;margin-bottom:3px}
+.qb-results-top h2{font-size:21px;letter-spacing:-.5px;line-height:1.35;margin:0 0 2px}
+.qb-results-top h2 span{font-weight:550;color:#8390a3;font-size:13px;letter-spacing:0}
+.qb-results-top p{margin:0;color:#8290a3;font-size:10.5px}
+.qb-pager-size{display:grid;gap:4px;min-width:128px}
+.qb-pager-size label{font-size:9.5px;color:#8290a3;font-weight:750}
+.qb-pager-size select{border:1px solid #dce2eb;border-radius:8px;background:#fff;padding:7px 9px;color:#42506a;font-size:11px}
+.qb-active-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:-3px 0 17px;padding-bottom:14px;border-bottom:1px solid #edf0f5}
+.qb-active-tags span{font-size:10px;padding:5px 9px;color:#6656a8;background:#f3f0fe;border:1px solid #ebe5fe;border-radius:20px}
+.qb-active-tags button{font-size:10px;color:#8b6171;border:0;background:transparent;cursor:pointer;font-weight:800}
+.qb-results .question-list{display:grid;gap:14px}
+.qb-results .question-card{margin:0;border:1px solid #e4e8f1;box-shadow:none;border-radius:12px;padding:18px}
+.qb-results .question-card h3{font-size:15px;line-height:1.85;margin:15px 0}
+.qb-results .question-card .q-top{font-size:10px;gap:8px;flex-wrap:wrap}
+.qb-question-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid #edf0f5;margin-top:14px;padding-top:12px}
+.qb-question-actions button,.qb-rate-label{font-size:10.5px;color:#65728a}
+.qb-save,.qb-retry{cursor:pointer;border:1px solid #e2e5ed;border-radius:7px;background:#fff;padding:6px 10px;font-weight:750}
+.qb-save.is-saved{color:#a7721b;background:#fff8e9;border-color:#f4e5c3}
+.qb-rate-label{display:flex;align-items:center;gap:7px;margin-left:auto;font-weight:750;white-space:nowrap}
+.qb-rate-label select{border:1px solid #e0e5ed;border-radius:7px;padding:6px 7px;color:#46536c;background:white;max-width:130px;font-size:11px}
+.qb-question-actions .qb-retry{color:#7a62b6}
+.qb-compact .question-card{padding:14px 16px}
+.qb-compact .question-card h3{font-size:13px;margin:7px 0 10px}
+.qb-compact .choice{padding:9px 11px}
+.qb-compact .choices{gap:6px}
+.qb-compact .question-card .choice-content{font-size:12px}
+.qb-focus .question-card{padding:22px}
+.qb-focus .question-card h3{font-size:17px;margin:18px 0}
+.qb-pagination{display:flex;align-items:center;justify-content:space-between;gap:7px;border-top:1px solid #eef0f5;margin-top:20px;padding-top:18px;color:#7c899d;font-size:11px}
+.qb-pagination b{color:#293752}
+.qb-page-sep{margin:0 5px;color:#adb5c1}
+.qb-pagination button{min-width:87px;padding:8px 12px;font-size:11px}
+.qb-empty{text-align:center;padding:48px 15px;color:#8992a4}
+.qb-empty>span{font-size:38px;color:#ada1d8}
+.qb-empty h3{margin:5px 0;font-size:18px;color:#343c53}
+.qb-empty p{font-size:12px}
+.qb-session-banner{background:linear-gradient(135deg,#26244e,#5346a1);color:#fff;padding:28px 31px;border-radius:16px;margin-bottom:20px}
+.qb-session-banner h1{margin:7px 0 8px;font-size:29px;letter-spacing:-1px}
+.qb-session-banner p{color:#e9e4fa;font-size:12px;margin:0}
+.qb-session-banner-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:20px}
+.qb-session-banner-actions span{font-size:11px;font-weight:750;color:#ddd8f1}
+.qb-session-banner-actions button{padding:8px 12px;color:#fff;border-radius:8px;border:1px solid #ffffff65;background:#ffffff15;cursor:pointer;font-size:11px;font-weight:800}
+.qb-session-content{background:#fff;border:1px solid #e0e5ef;border-radius:14px;padding:22px}
+.qb-session-content .question-card{min-width:0}
+@media(min-width:1250px){.qb-control-panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}}
+@media(max-width:1130px){.qb-workspace{grid-template-columns:minmax(205px,240px) minmax(0,1fr);gap:12px}.qb-control-body{padding:14px}.qb-control-title{padding:15px}.qb-results{padding:15px}.qb-practice-builder{padding:15px}.qb-results .question-card{padding:14px}}
+@media(max-width:950px){.qb-workspace{grid-template-columns:1fr}.qb-control-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.qb-control-body>.qb-field:nth-child(2){grid-row:span 3}.qb-topic-options{max-height:198px}.qb-control-panel{position:static;max-height:none}.qb-filter-footer{display:flex;flex-wrap:wrap}.qb-quick-row{margin-top:17px}}
+@media(max-width:600px){.qb-top-banner{padding:24px 20px}.qb-top-banner h1{font-size:31px}.qb-top-banner p{font-size:11px}.qb-hero-mark{display:none}.qb-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}.qb-kpis article{padding:12px}.qb-kpis strong{font-size:21px}.qb-control-body{grid-template-columns:1fr}.qb-control-body>.qb-field:nth-child(2){grid-row:auto}.qb-topic-options{max-height:224px}.qb-builder-row{display:grid;grid-template-columns:1fr}.qb-builder-row select{max-width:none}.qb-quick-row{display:grid;gap:9px}.qb-quick-row>div:first-child>span{width:100%}.qb-view-switch{justify-self:start}.qb-results{padding:12px}.qb-results-top{align-items:start}.qb-results-top h2{font-size:19px}.qb-results-top h2 span{display:block;font-size:11px}.qb-pager-size{min-width:101px}.qb-results .question-card{padding:14px 12px}.qb-results .question-card .source-tag{max-width:none;text-align:left}.qb-question-actions{align-items:start}.qb-rate-label{margin-left:0}.qb-pagination button{min-width:75px;padding:7px 8px}.qb-pagination{font-size:10px}.qb-session-content{padding:12px}}
+@media(max-width:370px){.qb-results-top{display:block}.qb-pager-size{margin-top:9px}.qb-pagination{flex-wrap:wrap}.qb-pagination>div{order:-1;flex:1 0 100%;text-align:center}.qb-rate-label{flex-wrap:wrap}}
+
+.qb-header-actions{display:flex;align-items:center;gap:5px}.qb-control-title .qb-filter-toggle{display:none}
+@media(max-width:600px){.qb-control-panel:not(.open) .qb-control-body,.qb-control-panel:not(.open) .qb-filter-footer{display:none}.qb-control-title .qb-filter-toggle{display:inline-block;background:#6853c9;color:white;border-color:#6853c9}.qb-control-panel.open .qb-control-body{display:grid}}
+
 </style>
 </head>
 <body>
@@ -131,8 +259,17 @@ const qBy=id=>DB.questions.filter(q=>q.topic===id && q.paper);
 const pastOnly=DB.questions.filter(q=>q.paper);
 const extraOnly=DB.questions.filter(q=>!q.paper);
 const examPapers=DB.papers.filter(p=>pastOnly.some(q=>q.paper===p.id));
-const BANK_PAGE_SIZE=10;
-const bankView={topic:'all',source:'all',status:'all',search:'',page:0,shuffleOrder:null};
+const bankView={topics:new Set(lessons.map(l=>l.id)),source:'all',paper:'all',status:'all',difficulty:'all',saved:false,search:'',sort:'original',page:0,pageSize:10,mode:'cards',sessionCount:10};
+const bankQuestionMap=Object.fromEntries(DB.questions.map(q=>[q.id,q]));
+const bankTopicNames=Object.fromEntries(lessons.map((l,i)=>[l.id,`L${String(i+1).padStart(2,'0')} · ${l.title}`]));
+const BANK_ROOT='normalone-several:';
+const bankMeta=()=>get('bank-meta')||{saved:[],levels:{}};
+function updateBankMeta(fn){const m=bankMeta();fn(m);put('bank-meta',m)}
+const isSaved=q=>bankMeta().saved.includes(q.id);
+const difficultyOf=q=>bankMeta().levels[q.id]||'unrated';
+const getBankSession=()=>get('bank-session-config')||null;
+const sessionQuestions=()=>{const config=getBankSession();return (config?.ids||[]).map(id=>bankQuestionMap[id]).filter(Boolean)};
+
 const e=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 
 // Readable, selectable native MathML for integrals inside questions, options and corrections.
@@ -285,13 +422,14 @@ const isScopeComplete=scope=>{const qs=scopeQuestions(scope),a=attempt(scope);re
 const doneCount=()=>lessons.filter(l=>isScopeComplete('lesson:'+l.id)).length;
 const scopeQuestions=(scope)=>{
  if(scope==='bank')return DB.questions;
+ if(scope==='bank-session')return sessionQuestions();
  if(scope.startsWith('lesson:'))return qBy(scope.slice(7));
  if(scope.startsWith('past:'))return pastOnly.filter(q=>q.paper===scope.slice(5));
  if(scope==='mock:a')return lessons.flatMap(l=>{const qs=extraOnly.filter(q=>q.topic===l.id);return (qs.filter(q=>!q.id.startsWith('source-2026-')).slice(0,2).length>=2?qs.filter(q=>!q.id.startsWith('source-2026-')):qs).slice(0,2)});
  if(scope==='mock:b')return lessons.flatMap(l=>{const qs=extraOnly.filter(q=>q.topic===l.id);return [...(qs.filter(q=>!q.id.startsWith('source-2026-')).slice(-1).length?qs.filter(q=>!q.id.startsWith('source-2026-')).slice(-1):qs.slice(-1)),...pastOnly.filter(q=>q.topic===l.id).slice(0,1)]});
  return [];
 };
-const scopeLabel=scope=>scope==='bank'?'Question Bank':scope.startsWith('lesson:')?'Lesson quiz':scope.startsWith('past:')?'Digital past exam':'Several Variables mock exam';
+const scopeLabel=scope=>scope==='bank-session'?'Custom practice set':scope==='bank'?'Question Bank':scope.startsWith('lesson:')?'Lesson quiz':scope.startsWith('past:')?'Digital past exam':'Several Variables mock exam';
 const sourceTag=q=>q.paper?`${q.year==='Year not shown'?'Year not shown':q.year} · ${q.number||'Exam question'}`:(q.sourceRef||'Lecture practice');
 const currentCourseProgress=()=>Math.round(doneCount()/lessons.length*100);
 function updateSidebar(){
@@ -334,8 +472,10 @@ function ruleSheet(l){
 }
 function renderQuestionCard(scope,q,i,total,st){
  const chosen=st.answers[q.id],answered=hasAnswer(st,q),isCorrect=chosen===q.answer;
- const opts=q.options.map((opt,k)=>`<label class="choice ${chosen===k?'selected':''} ${answered&&k===q.answer?'correct':''} ${answered&&chosen===k&&!isCorrect?'wrong':''} ${answered?'locked':''}"><input type="radio" name="question-${i}" data-answer="${e(scope)}" data-qid="${e(q.id)}" value="${k}" ${chosen===k?'checked':''} ${answered?'disabled':''}><span class="letter">${'ABCD'[k]}.</span><span class="choice-content">${mathify(opt)}</span></label>`).join('');
- return `<article class="question-card" data-card-qid="${e(q.id)}" data-card-index="${i}" data-card-total="${total}"><div class="q-top"><span>QUESTION ${String(i+1).padStart(2,'0')} / ${total}${scope==='bank'?` · ${e(byId[q.topic]?.title||q.topic)}`:''}</span><span class="source-tag">${e(scope==='bank'?(q.paper?'Past exam · ':'Practice · ')+sourceTag(q):sourceTag(q))}</span></div><h3>${mathify(q.question)}</h3><div class="choices">${opts}</div>${answered?`<div class="result-explain ${isCorrect?'':'error'}" role="status" aria-live="polite"><b>${isCorrect?'✓ Correct':'✕ Incorrect'} · Correct answer: ${'ABCD'[q.answer]}</b><div>${mathify(q.explanation)}</div></div>`:''}</article>`;
+ const inBank=scope==='bank'||scope==='bank-session',saved=inBank&&isSaved(q),difficulty=inBank?difficultyOf(q):'unrated';
+ const opts=q.options.map((opt,k)=>`<label class="choice ${chosen===k?'selected':''} ${answered&&k===q.answer?'correct':''} ${answered&&chosen===k&&!isCorrect?'wrong':''} ${answered?'locked':''}"><input type="radio" name="${scope}-${e(q.id)}" data-answer="${e(scope)}" data-qid="${e(q.id)}" value="${k}" ${chosen===k?'checked':''} ${answered?'disabled':''}><span class="letter">${'ABCD'[k]}.</span><span class="choice-content">${mathify(opt)}</span></label>`).join('');
+ const extras=inBank?`<div class="qb-question-actions"><button type="button" class="qb-save ${saved?'is-saved':''}" data-qb-save="${e(q.id)}" aria-pressed="${saved}" title="${saved?'Remove bookmark':'Bookmark this question'}">${saved?'★ Saved':'☆ Save for later'}</button><label class="qb-rate-label">My difficulty <select data-qb-level="${e(q.id)}" aria-label="My difficulty for question ${i+1}"><option value="unrated" ${difficulty==='unrated'?'selected':''}>Not rated</option><option value="easy" ${difficulty==='easy'?'selected':''}>Easy</option><option value="medium" ${difficulty==='medium'?'selected':''}>Medium</option><option value="hard" ${difficulty==='hard'?'selected':''}>Hard</option></select></label>${scope==='bank'&&answered?`<button type="button" class="qb-retry" data-qb-retry="${e(q.id)}" title="Try this question again">↻ Retry question</button>`:''}</div>`:'';
+ return `<article class="question-card ${inBank?'qb-question-card':''}" data-card-qid="${e(q.id)}" data-card-index="${i}" data-card-total="${total}"><div class="q-top"><span>QUESTION ${String(i+1).padStart(2,'0')} / ${total}${inBank?` · ${e(byId[q.topic]?.title||q.topic)}`:''}</span><span class="source-tag">${e(inBank?(q.paper?'Past exam · ':'Practice · ')+sourceTag(q):sourceTag(q))}</span></div><h3>${mathify(q.question)}</h3><div class="choices">${opts}</div>${answered?`<div class="result-explain ${isCorrect?'':'error'}" role="status" aria-live="polite"><b>${isCorrect?'✓ Correct':'✕ Incorrect'} · Correct answer: ${'ABCD'[q.answer]}</b><div>${mathify(q.explanation)}</div></div>`:''}${extras}</article>`;
 }
 function renderFinalScore(scope,qs,st){
  const count=qs.filter(q=>hasAnswer(st,q)).length;
@@ -359,76 +499,116 @@ function lesson(id){
  <div class="action-row"><a class="btn outline" href="#/lessons">← Lesson index</a>${lessons[i+1]?`<a class="btn main" href="#/lesson/${lessons[i+1].id}">Next lesson →</a>`:`<a class="btn main" href="#/mocks">Start Several Variables mock →</a>`}</div>`;
  $('breadcrumb').textContent='Lessons / '+l.title;
 }
-// Dedicated question bank: independently saved responses, with instant checking.
-// All 147 existing questions are included; lesson-end quizzes remain past-paper only.
+// Question Bank Pro: filters, personal tags, flexible views, and custom practice sessions.
+function shuffleBankOrder(){const ids=DB.questions.map(q=>q.id);for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}bankView.randomOrder=ids;}
 function bankFilteredQuestions(){
- const answers=attempt('bank');
+ const answers=attempt('bank'),meta=bankMeta(),saved=new Set(meta.saved||[]);
  const needle=bankView.search.toLocaleLowerCase().trim();
  const visible=DB.questions.filter(q=>{
-  if(bankView.topic!=='all'&&q.topic!==bankView.topic)return false;
+  if(!bankView.topics.has(q.topic))return false;
   if(bankView.source==='exam'&&!q.paper)return false;
   if(bankView.source==='practice'&&q.paper)return false;
+  if(bankView.paper!=='all'&&q.paper!==bankView.paper)return false;
+  if(bankView.saved&&!saved.has(q.id))return false;
+  if(bankView.difficulty!=='all'&&(meta.levels?.[q.id]||'unrated')!==bankView.difficulty)return false;
   const has=hasAnswer(answers,q);
   if(bankView.status==='unanswered'&&has)return false;
+  if(bankView.status==='answered'&&!has)return false;
   if(bankView.status==='correct'&&(!has||answers.answers[q.id]!==q.answer))return false;
   if(bankView.status==='incorrect'&&(!has||answers.answers[q.id]===q.answer))return false;
   if(needle){
    const topic=byId[q.topic]?.title||'';
-   const haystack=[q.question,...q.options,topic,q.number||'',q.year||''].join(' ').toLocaleLowerCase();
+   const haystack=[q.question,...q.options,topic,q.number||'',q.year||'',q.explanation||'',q.sourceRef||''].join(' ').toLocaleLowerCase();
    if(!haystack.includes(needle))return false;
   }
   return true;
  });
- if(bankView.shuffleOrder){
-  const positions=new Map(bankView.shuffleOrder.map((id,i)=>[id,i]));
-  visible.sort((a,b)=>(positions.get(a.id)??999)-(positions.get(b.id)??999));
- }
+ const a=answers.answers;
+ const sort=bankView.sort;
+ if(sort==='random'){
+  // Stable random ordering until the next Shuffle action; no reshuffle on each answer.
+  const order=bankView.randomOrder||DB.questions.map(q=>q.id);
+  const positions=new Map(order.map((id,i)=>[id,i]));
+  visible.sort((x,y)=>(positions.get(x.id)??1e9)-(positions.get(y.id)??1e9));
+ }else if(sort==='unanswered')visible.sort((x,y)=>Number(hasAnswer(answers,x))-Number(hasAnswer(answers,y)));
+ else if(sort==='incorrect')visible.sort((x,y)=>Number(a[y.id]!==undefined&&a[y.id]!==y.answer)-Number(a[x.id]!==undefined&&a[x.id]!==x.answer));
+ else if(sort==='saved')visible.sort((x,y)=>Number(saved.has(y.id))-Number(saved.has(x.id)));
+ else if(sort==='paper')visible.sort((x,y)=>(x.paper||'zzzzz').localeCompare(y.paper||'zzzzz'));
+ else if(sort==='topic')visible.sort((x,y)=>x.topic.localeCompare(y.topic));
  return visible;
 }
 function bankProgress(){
- const a=attempt('bank');
- const total=DB.questions.length;
+ const a=attempt('bank'),total=DB.questions.length;
  const answered=DB.questions.filter(q=>hasAnswer(a,q)).length;
  const correct=DB.questions.filter(q=>a.answers[q.id]===q.answer).length;
- return {total,answered,correct};
+ return {total,answered,correct,remaining:total-answered,saved:bankMeta().saved.length};
 }
 function updateBankStats(){
  const st=bankProgress();
- if($('bank-completed'))$('bank-completed').textContent=`${st.answered} / ${st.total}`;
- if($('bank-correct'))$('bank-correct').textContent=String(st.correct);
- if($('bank-remaining'))$('bank-remaining').textContent=String(st.total-st.answered);
+ const elems={'bank-completed':`${st.answered} / ${st.total}`,'bank-correct':String(st.correct),'bank-remaining':String(st.remaining),'bank-saved-total':String(st.saved)};
+ for(const [id,value] of Object.entries(elems))if($(id))$(id).textContent=value;
  if($('bank-progress-fill'))$('bank-progress-fill').style.width=`${Math.round(st.answered/Math.max(st.total,1)*100)}%`;
+}
+function syncBankControls(){
+ for(const key of ['source','paper','status','difficulty','search','sort','pageSize','sessionCount']){
+  const el=$('bank-'+(key==='pageSize'?'page-size':key==='sessionCount'?'session-count':key));
+  if(el)el.value=String(bankView[key]);
+ }
+ if($('bank-saved'))$('bank-saved').checked=bankView.saved;
+ document.querySelectorAll('[data-bank-topic]').forEach(el=>el.checked=bankView.topics.has(el.value));
+ if($('bank-selected-topics'))$('bank-selected-topics').textContent=`${bankView.topics.size} / ${lessons.length} selected`;
+ document.querySelectorAll('[data-bank-view]').forEach(el=>{const active=el.dataset.bankView===bankView.mode;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
+}
+function bankActiveTags(){
+ const tags=[];
+ if(bankView.topics.size!==lessons.length)tags.push(`${bankView.topics.size} topics`);
+ if(bankView.source!=='all')tags.push(bankView.source==='exam'?'Past papers':'Practice only');
+ if(bankView.paper!=='all')tags.push(examPapers.find(p=>p.id===bankView.paper)?.title||'Selected paper');
+ if(bankView.status!=='all')tags.push(bankView.status.charAt(0).toUpperCase()+bankView.status.slice(1));
+ if(bankView.difficulty!=='all')tags.push(`My level: ${bankView.difficulty}`);
+ if(bankView.saved)tags.push('Saved only');
+ if(bankView.search.trim())tags.push(`Search: ${bankView.search.slice(0,32)}`);
+ return tags;
 }
 function renderBankResults(){
  const root=$('bank-results');if(!root)return;
  const all=bankFilteredQuestions();
- const totalPages=Math.max(1,Math.ceil(all.length/BANK_PAGE_SIZE));
+ const per=bankView.mode==='focus'?1:bankView.pageSize==='all'?Math.max(1,all.length):Number(bankView.pageSize);
+ const totalPages=Math.max(1,Math.ceil(all.length/per));
  bankView.page=Math.max(0,Math.min(bankView.page,totalPages-1));
- const begin=bankView.page*BANK_PAGE_SIZE;
- const pageQuestions=all.slice(begin,begin+BANK_PAGE_SIZE);
- const progress=bankProgress();
- root.innerHTML=`<div class="bank-results-head" id="bank-results-heading"><div><h2>${all.length} matching ${all.length===1?'question':'questions'}</h2><p>Answered ${progress.answered} of ${progress.total} bank questions · ${progress.correct} correct</p></div><span class="count-pill">${all.length?`${begin+1}–${begin+pageQuestions.length} of ${all.length}`:'0 results'}</span></div>
- ${pageQuestions.length?`<div class="question-list">${pageQuestions.map((q,i)=>renderQuestionCard('bank',q,begin+i,all.length,attempt('bank'))).join('')}</div>`:'<div class="empty">No questions match those filters. Try another lesson, source, or search phrase.</div>'}
- ${all.length>BANK_PAGE_SIZE?`<nav class="bank-pagination" aria-label="Question bank pages"><button class="btn outline" type="button" data-bank-page="prev" ${bankView.page===0?'disabled':''}>← Previous</button><span>Page ${bankView.page+1} of ${totalPages}</span><button class="btn main" type="button" data-bank-page="next" ${bankView.page===totalPages-1?'disabled':''}>Next →</button></nav>`:''}`;
- updateBankStats();
+ const begin=bankView.page*per;
+ const pageQuestions=all.slice(begin,begin+per);
+ const progress=bankProgress(),tags=bankActiveTags();
+ root.innerHTML=`<div class="qb-results-top" id="bank-results-heading"><div><div class="qb-results-overline">QUESTION EXPLORER</div><h2>${all.length} ${all.length===1?'question':'questions'} <span>match your selection</span></h2><p>${progress.answered} completed · ${progress.correct} correct · ${progress.saved} saved</p></div><div class="qb-pager-size"><label for="bank-page-size">Questions per page</label><select id="bank-page-size" data-bank-filter="pageSize" ${bankView.mode==='focus'?'disabled':''}><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="all">All</option></select></div></div>
+ ${tags.length?`<div class="qb-active-tags">${tags.map(t=>`<span>${e(t)}</span>`).join('')}<button data-bank-action="clear" type="button">Clear filters ×</button></div>`:''}
+ ${pageQuestions.length?`<div class="question-list ${bankView.mode==='compact'?'qb-compact':''} ${bankView.mode==='focus'?'qb-focus':''}">${pageQuestions.map((q,i)=>renderQuestionCard('bank',q,begin+i,all.length,attempt('bank'))).join('')}</div>`:'<div class="qb-empty"><span>⌕</span><h3>No questions found</h3><p>Try changing the lesson selection, source, or answer status.</p><button type="button" class="btn outline" data-bank-action="clear">Clear filters</button></div>'}
+ ${all.length>per?`<nav class="qb-pagination" aria-label="Question bank pages"><button class="btn outline" type="button" data-bank-page="prev" ${bankView.page===0?'disabled':''}>← Previous</button><div><b>${all.length?`${begin+1}–${begin+pageQuestions.length}`:'0'}</b> of ${all.length} <span class="qb-page-sep">·</span> Page ${bankView.page+1}/${totalPages}</div><button class="btn main" type="button" data-bank-page="next" ${bankView.page===totalPages-1?'disabled':''}>Next →</button></nav>`:''}`;
+ updateBankStats();syncBankControls();
 }
 function questionBank(){
- const count=DB.questions.length;
- app.innerHTML=`<section class="bank-hero"><div><div class="eyebrow">NORMAL ONE · SEVERAL VARIABLES</div><h1>Question Bank</h1><p>Practice all course topics in one place. Your answer is checked instantly, with the correct option and explanation revealed after every choice.</p></div><div class="bank-hero-total"><strong>${count}</strong><span>Questions</span></div></section>
- <section class="bank-stats"><article><small>YOUR PROGRESS</small><strong id="bank-completed">0 / ${count}</strong><div class="progress-track"><span id="bank-progress-fill"></span></div></article><article><small>CORRECT ANSWERS</small><strong id="bank-correct">0</strong></article><article><small>UNANSWERED</small><strong id="bank-remaining">${count}</strong></article><article><small>PAST EXAM QUESTIONS</small><strong>${pastOnly.length}</strong><small>${extraOnly.length} additional practice questions</small></article></section>
- <section class="white-panel bank-controls"><div class="section-head"><div><div class="eyebrow">FIND THE RIGHT QUESTIONS</div><h2>Filter your practice</h2><p>Choose a lesson and question source, or search for a particular topic.</p></div><span class="count-pill">10 LESSONS</span></div>
- <div class="bank-filter-grid"><label><span>Lesson / topic</span><select id="bank-topic" data-bank-filter="topic"><option value="all">All 10 lessons</option>${lessons.map((l,i)=>`<option value="${e(l.id)}">${i+1}. ${e(l.title)}</option>`).join('')}</select></label>
- <label><span>Question source</span><select id="bank-source" data-bank-filter="source"><option value="all">All questions (${count})</option><option value="exam">Past exams only (${pastOnly.length})</option><option value="practice">Lecture / section practice (${extraOnly.length})</option></select></label>
- <label><span>Answer status</span><select id="bank-status" data-bank-filter="status"><option value="all">All questions</option><option value="unanswered">Unanswered</option><option value="incorrect">Incorrect answers</option><option value="correct">Correct answers</option></select></label>
- <label><span>Search questions</span><input id="bank-search" type="search" placeholder="e.g. Stokes, gradient, integral…" autocomplete="off"></label></div>
- <div class="bank-toolrow"><p><b>Past exam</b> and <b>practice</b> questions are clearly labelled. Lesson-end quizzes still use past exams only.</p><div class="bank-tool-buttons"><button type="button" class="btn outline" data-bank-action="shuffle">⇄ Shuffle questions</button><button type="button" class="btn outline" data-bank-action="clear">Clear filters</button><button type="button" class="btn bank-reset" data-bank-action="reset">Reset bank progress</button></div></div></section>
- <section id="bank-results" class="white-panel bank-results" aria-live="polite"></section>`;
- $('bank-topic').value=bankView.topic;
- $('bank-source').value=bankView.source;
- $('bank-status').value=bankView.status;
- $('bank-search').value=bankView.search;
- renderBankResults();
- $('breadcrumb').textContent='Study / Question Bank';
+ const count=DB.questions.length,stats=bankProgress(),sess=getBankSession();
+ app.innerHTML=`<section class="qb-top-banner"><div><span class="qb-eyebrow">NORMAL ONE / SEVERAL VARIABLES</span><h1>Question <em>Bank.</em></h1><p>Make every practice session yours. Filter precisely, save difficult questions, or build a personal quiz—with immediate answer feedback.</p><div class="qb-hero-tags"><span>● ${count} questions</span><span>● ${lessons.length} lessons</span><span>● Instant checking</span></div></div><div class="qb-hero-mark" aria-hidden="true"><span>Q<span>.</span></span><small>YOUR STUDY SPACE</small></div></section>
+ <section class="qb-kpis" aria-label="Question bank progress"><article><span>Answered</span><strong id="bank-completed">${stats.answered} / ${count}</strong><div class="progress-track"><span id="bank-progress-fill" style="width:${100*stats.answered/count}%"></span></div></article><article><span>Correct</span><strong id="bank-correct">${stats.correct}</strong><small>First bank attempts</small></article><article><span>Still to do</span><strong id="bank-remaining">${stats.remaining}</strong><small>Available questions</small></article><article><span>Saved for later</span><strong id="bank-saved-total">${stats.saved}</strong><small>Your personal collection</small></article></section>
+ <div class="qb-workspace"><aside class="qb-control-panel"><div class="qb-control-title"><div><small>SET UP YOUR PRACTICE</small><h2>Filters</h2></div><div class="qb-header-actions"><button type="button" class="qb-filter-toggle" data-bank-action="toggle-filters" aria-expanded="false">Show filters ▾</button><button type="button" data-bank-action="clear" aria-label="Reset all filters">Reset ↺</button></div></div>
+ <div class="qb-control-body"><label class="qb-field"><span>Search question text</span><input id="bank-search" type="search" placeholder="Search by idea, formula or term…" autocomplete="off"></label>
+ <div class="qb-field"><div class="qb-label-row"><span>Topics / lectures</span><small id="bank-selected-topics">10 / 10 selected</small></div><div class="qb-topic-actions"><button type="button" data-bank-action="all-topics">Select all</button><button type="button" data-bank-action="none-topics">Clear all</button></div><div class="qb-topic-options" role="group" aria-label="Select lessons">${lessons.map((l,i)=>`<label class="qb-topic-option"><input type="checkbox" data-bank-topic value="${e(l.id)}" checked><span class="qb-topic-index">${String(i+1).padStart(2,'0')}</span><span>${e(l.title)}</span><small>${DB.questions.filter(q=>q.topic===l.id).length}</small></label>`).join('')}</div></div>
+ <label class="qb-field"><span>Question source</span><select id="bank-source" data-bank-filter="source"><option value="all">All questions (${count})</option><option value="exam">Past exams (${pastOnly.length})</option><option value="practice">Lecture practice (${extraOnly.length})</option></select></label>
+ <label class="qb-field"><span>Exam paper</span><select id="bank-paper" data-bank-filter="paper"><option value="all">Any paper</option>${examPapers.map(p=>`<option value="${e(p.id)}">${e(p.title)} · ${e(p.year)}</option>`).join('')}</select></label>
+ <label class="qb-field"><span>Answer status</span><select id="bank-status" data-bank-filter="status"><option value="all">All questions</option><option value="unanswered">Not answered</option><option value="answered">Answered</option><option value="incorrect">My incorrect answers</option><option value="correct">My correct answers</option></select></label>
+ <label class="qb-field"><span>My difficulty rating</span><select id="bank-difficulty" data-bank-filter="difficulty"><option value="all">Any difficulty</option><option value="unrated">Not yet rated</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
+ <label class="qb-toggle"><input type="checkbox" id="bank-saved" data-bank-filter="saved"><span><b>★ Saved questions only</b><small>Your bookmarked questions</small></span></label>
+ <label class="qb-field"><span>Sort questions</span><select id="bank-sort" data-bank-filter="sort"><option value="original">Original bank order</option><option value="topic">Group by lesson</option><option value="unanswered">Unanswered first</option><option value="incorrect">Incorrect first</option><option value="saved">Saved first</option><option value="paper">By exam paper</option><option value="random">Random order</option></select></label>
+ </div><div class="qb-filter-footer"><button class="qb-muted-btn" data-bank-action="reset-filtered" type="button">Reset answers in current filters</button><button class="qb-danger-btn" data-bank-action="reset" type="button">Reset entire bank progress</button></div></aside>
+ <div class="qb-main"><section class="qb-practice-builder"><div class="qb-builder-title"><div class="qb-builder-icon">✦</div><div><h2>Build a practice set</h2><p>Use your selected filters to create a fresh quiz you can retry anytime.</p></div></div><div class="qb-builder-row"><label>Questions <select id="bank-session-count" data-bank-filter="sessionCount"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="all">All matching</option></select></label><button class="qb-build-button" type="button" data-bank-action="start-session">Start practice →</button></div>${sess?`<a class="qb-resume-link" href="#/bank-session">↗ Resume your previous ${sessionQuestions().length}-question practice set</a>`:''}</section>
+ <section class="qb-quick-row"><div><span>QUICK FILTERS</span><button type="button" data-bank-quick="unanswered">Not answered</button><button type="button" data-bank-quick="incorrect">My mistakes</button><button type="button" data-bank-quick="saved">★ Saved</button><button type="button" data-bank-action="shuffle">⇄ Shuffle</button></div><div class="qb-view-switch" role="group" aria-label="Question display style"><button type="button" data-bank-view="cards">Cards</button><button type="button" data-bank-view="compact">Compact</button><button type="button" data-bank-view="focus">Focus</button></div></section>
+ <section id="bank-results" class="qb-results" aria-live="polite"></section></div></div>`;
+ syncBankControls();renderBankResults();$('breadcrumb').textContent='Study / Question Bank';
+}
+function bankSession(){
+ const config=getBankSession();if(!config?.ids?.length){location.hash='#/bank';return;}
+ const qs=sessionQuestions(),a=attempt('bank-session'),done=qs.filter(q=>hasAnswer(a,q)).length;
+ app.innerHTML=`<a class="floating-back" href="#/bank">← Back to Question Bank</a><section class="qb-session-banner"><span class="qb-eyebrow">CUSTOM PRACTICE / INSTANT FEEDBACK</span><h1>Your practice set</h1><p>${qs.length} selected questions · Created from your filters · Each answer is corrected as you choose.</p><div class="qb-session-banner-actions"><span>Progress: ${done} / ${qs.length}</span><button type="button" data-bank-action="new-session">↻ New selection</button></div></section><section class="qb-session-content" id="quiz"><div id="quiz-content">${renderQuestions('bank-session',qs)}</div></section>`;
+ $('breadcrumb').textContent='Study / Custom practice';
 }
 function pastExams(){
  app.innerHTML=header('Digital past exams','Several Variables questions from your uploaded exam papers. Choose an answer to see the correct choice and explanation immediately. Your score updates as you go.','PAST PAPERS / SEVERAL VARIABLES')+
@@ -455,7 +635,7 @@ function examScreen(scope){
 function route(withScroll=true){
  const bits=(location.hash||'#/home').replace(/^#\/?/,'').split('/');
  const kind=bits[0],arg=bits[1];
- if(kind==='lesson')lesson(arg);else if(kind==='lessons')lessonsIndex();else if(kind==='bank')questionBank();else if(kind==='past-exams')pastExams();else if(kind==='paper'&&arg)examScreen('past:'+arg);else if(kind==='mocks')mocks();else if(kind==='mock'&&arg)examScreen('mock:'+arg);else home();
+ if(kind==='lesson')lesson(arg);else if(kind==='lessons')lessonsIndex();else if(kind==='bank')questionBank();else if(kind==='bank-session')bankSession();else if(kind==='past-exams')pastExams();else if(kind==='paper'&&arg)examScreen('past:'+arg);else if(kind==='mocks')mocks();else if(kind==='mock'&&arg)examScreen('mock:'+arg);else home();
  updateSidebar();$('sidebar').classList.remove('open');
  requestAnimationFrame(()=>{enhanceDisplayedMath();markMathOverflow();});if(withScroll)window.scrollTo(0,0);
 }
@@ -472,9 +652,22 @@ function refreshProgress(scope){
  const grade=$('grade-container');if(grade)grade.innerHTML=renderFinalScore(scope,qs,a);
 }
 document.addEventListener('change',ev=>{
- if(ev.target.matches('[data-bank-filter]')){
-  bankView[ev.target.dataset.bankFilter]=ev.target.value;
+ if(ev.target.matches('[data-bank-topic]')){
+  if(ev.target.checked)bankView.topics.add(ev.target.value);else bankView.topics.delete(ev.target.value);
   bankView.page=0;renderBankResults();return;
+ }
+ if(ev.target.matches('[data-bank-filter]')){
+  const key=ev.target.dataset.bankFilter;
+  bankView[key]=key==='saved'?ev.target.checked:ev.target.value;
+  if(key==='source'&&bankView.source==='practice')bankView.paper='all';
+  if(key==='paper'&&bankView.paper!=='all')bankView.source='exam';
+  if(key==='sort'&&bankView.sort==='random')shuffleBankOrder();
+  bankView.page=0;renderBankResults();return;
+ }
+ if(ev.target.matches('[data-qb-level]')){
+  const id=ev.target.dataset.qbLevel,value=ev.target.value;
+  updateBankMeta(m=>{m.levels=m.levels||{};if(value==='unrated')delete m.levels[id];else m.levels[id]=value});
+  if($('bank-results'))updateBankStats();return;
  }
  const input=ev.target.closest('[data-answer]');if(!input)return;
  const scope=input.dataset.answer,a=attempt(scope),qs=scopeQuestions(scope);
@@ -488,6 +681,13 @@ document.addEventListener('change',ev=>{
   const prev=best(scope);if(!prev||correct>prev.correct)put('best:'+scope,{correct,total:qs.length});
  }
  put('attempt:'+scope,a);
+ if(scope==='bank-session'){
+  const bankAttempt=attempt('bank');
+  if(!hasAnswer(bankAttempt,q)){
+   bankAttempt.answers[q.id]=Number(input.value);
+   put('attempt:bank',bankAttempt);
+  }
+ }
  const card=input.closest('.question-card'),i=qs.indexOf(q);
  if(card)card.outerHTML=renderQuestionCard(scope,q,Number(card.dataset.cardIndex??i),Number(card.dataset.cardTotal??qs.length),a);
  if(scope==='bank')updateBankStats();else refreshProgress(scope);
@@ -499,20 +699,69 @@ const bankPageButton=ev.target.closest('[data-bank-page]');
   const delta=bankPageButton.dataset.bankPage==='next'?1:-1;
   bankView.page+=delta;renderBankResults();$('bank-results-heading')?.scrollIntoView({behavior:'smooth',block:'start'});return;
  }
+ const viewButton=ev.target.closest('[data-bank-view]');
+ if(viewButton){bankView.mode=viewButton.dataset.bankView;bankView.page=0;renderBankResults();return;}
+ const quick=ev.target.closest('[data-bank-quick]');
+ if(quick){
+  if(quick.dataset.bankQuick==='saved'){bankView.saved=true;bankView.status='all'}
+  else {bankView.status=quick.dataset.bankQuick;bankView.saved=false;}
+  bankView.page=0;renderBankResults();return;
+ }
+ const saveButton=ev.target.closest('[data-qb-save]');
+ if(saveButton){
+  const id=saveButton.dataset.qbSave;
+  updateBankMeta(m=>{m.saved=m.saved||[];m.saved=m.saved.includes(id)?m.saved.filter(x=>x!==id):[...m.saved,id]});
+  const now=bankMeta().saved.includes(id);
+  document.querySelectorAll('[data-qb-save]').forEach(el=>{if(el.dataset.qbSave===id){el.classList.toggle('is-saved',now);el.setAttribute('aria-pressed',String(now));el.textContent=now?'★ Saved':'☆ Save for later';}});
+  updateBankStats();return;
+ }
+ const retryButton=ev.target.closest('[data-qb-retry]');
+ if(retryButton){
+  const id=retryButton.dataset.qbRetry,a=attempt('bank');delete a.answers[id];put('attempt:bank',a);
+  const card=retryButton.closest('.question-card'),q=bankQuestionMap[id];
+  if(card&&q)card.outerHTML=renderQuestionCard('bank',q,Number(card.dataset.cardIndex),Number(card.dataset.cardTotal),a);
+  updateBankStats();return;
+ }
  const bankAction=ev.target.closest('[data-bank-action]');
  if(bankAction){
   const action=bankAction.dataset.bankAction;
+  if(action==='toggle-filters'){
+   const panel=bankAction.closest('.qb-control-panel');const isOpen=panel.classList.toggle('open');
+   bankAction.setAttribute('aria-expanded',String(isOpen));bankAction.textContent=isOpen?'Hide filters ▴':'Show filters ▾';return;
+  }
   if(action==='clear'){
-   Object.assign(bankView,{topic:'all',source:'all',status:'all',search:'',page:0,shuffleOrder:null});
+   Object.assign(bankView,{topics:new Set(lessons.map(l=>l.id)),source:'all',paper:'all',status:'all',difficulty:'all',saved:false,search:'',sort:'original',page:0});
    questionBank();return;
   }
+  if(action==='all-topics'||action==='none-topics'){
+   bankView.topics=new Set(action==='all-topics'?lessons.map(l=>l.id):[]);
+   bankView.page=0;renderBankResults();return;
+  }
   if(action==='shuffle'){
-   const ids=DB.questions.map(q=>q.id);
+   bankView.sort='random';shuffleBankOrder();bankView.page=0;renderBankResults();return;
+  }
+  if(action==='start-session'){
+   const matching=bankFilteredQuestions();
+   if(!matching.length){alert('No matching questions. Please adjust your filters.');return;}
+   const ids=matching.map(q=>q.id),limit=bankView.sessionCount==='all'?ids.length:Math.min(Number(bankView.sessionCount),ids.length);
+   // A fresh, randomly arranged set each time; sources and topic selection are respected.
    for(let i=ids.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]];}
-   bankView.shuffleOrder=ids;bankView.page=0;renderBankResults();return;
+   const selected=ids.slice(0,limit);
+   put('bank-session-config',{ids:selected,createdAt:new Date().toISOString()});
+   put('attempt:bank-session',{answers:{},submitted:false});
+   location.hash='#/bank-session';if(location.hash==='#/bank-session')route();return;
+  }
+  if(action==='new-session'){location.hash='#/bank';return;}
+  if(action==='reset-filtered'){
+   const qs=bankFilteredQuestions();
+   if(!qs.length){alert('No questions match your filters.');return;}
+   if(confirm(`Clear answers for ${qs.length} matching questions? Saved marks and your lesson/exam scores will remain.`)){
+    const a=attempt('bank');qs.forEach(q=>delete a.answers[q.id]);put('attempt:bank',a);renderBankResults();
+   }
+   return;
   }
   if(action==='reset'){
-   if(confirm('Reset all Question Bank answers? Your lesson and exam scores will be kept.')){
+   if(confirm('Clear all Question Bank answers? Your bookmarks, personal ratings, lesson scores, and exams will remain.')){
     put('attempt:bank',{answers:{},submitted:false});bankView.page=0;renderBankResults();
    }
    return;

@@ -62,3 +62,24 @@ Quizzes now grade each choice immediately. The right answer and explanation appe
 A new **Question Bank** navigation item and Dashboard shortcut now open all **147 existing questions**: **50 past-exam questions** and **97 lecture/section practice questions**. Filter by any of the 10 lessons, question source, or answer status; search question text and answer choices; shuffle the order; and page through 10 questions at a time. Each multiple-choice answer is checked **immediately** with the right answer and explanation. Bank progress is saved locally and independent of the lesson quizzes, past-paper sets, and mock exams. The Reset bank progress button never resets other exam scores.
 
 **Important:** Questions after each lecture are **still only from past exams**. The new bank explicitly labels lecture practice separately from past exams, and does not add practice problems to lesson-end quizzes.
+
+
+## Question Bank Pro — personalized control update (22 December 2026)
+
+The Question Bank has been redesigned with a spacious desktop workspace, responsive mobile filters, a cleaner progress dashboard, and the following **functional controls**:
+
+- **Select multiple lessons:** check any combination of the 10 lecture topics. Use "Select all" or "Clear all" when building your selection.
+- **Choose question source or exact paper:** all 147 questions, just the 50 past-paper questions, just the 97 practice questions, or one specific digitized exam set.
+- **Filter by performance:** all, unanswered, answered, incorrect, or correct answers.
+- **Save/bookmark questions:** select the star below any question, then use the "Saved questions only" filter to revisit them.
+- **Your own difficulty ratings:** mark individual questions Easy, Medium, or Hard, then filter by your own ratings. These tags are **student-set**, not official exam difficulty classifications.
+- **Search, sort and view:** search question/answer/explanation text; sort by topic, unanswered first, mistakes first, saved first, by exam paper or shuffle; switch between Cards, Compact and one-question-at-a-time Focus views.
+- **Page size:** choose 5, 10, 20, or all matching questions per page (Focus view always shows one).
+- **Custom practice sets:** using the current topic/source/status filters, select 5, 10, 20, 30, or all matching questions. The practice set is a fresh shuffled attempt with instant corrections. You can resume or retry the saved practice set; past responses to those same questions are not locked in the new set.
+- **Retry individual questions** in the normal Question Bank, clear answers for the matching selection, or reset the whole bank without affecting saved bookmarks, ratings, lesson scores, past exams, or mock exams.
+
+The Question Bank's answers are stored in the browser. Custom practice sets store their own attempts; if you answer a previously unanswered question in a practice set, the Bank also records that first answer. Previously recorded Bank answers are preserved when you retry a question in a practice set. Bookmarks and personal difficulty tags persist on the same browser/device.
+
+On phones, tap **Show filters** to reveal the filtering controls. Everything works without a backend, account, API, or build step. The website in `index.html` is a self-contained version; the `assets/` files are the editable source copies. **Replace `index.html` as well as the assets when updating GitHub Pages.**
+
+The questions themselves, the source labels, the after-lesson past-exam-only rule, the digitized exams, and the mock exams are preserved unchanged.
