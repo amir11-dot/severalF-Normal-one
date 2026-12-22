@@ -56,3 +56,9 @@ The quiz after each lesson now filters for questions attributed to digitized pas
 ## Instant feedback update (22 December 2026)
 
 Quizzes now grade each choice immediately. The right answer and explanation appear beside that question; the selected question locks after the first choice. A live score is updated without a Submit button, and the final percentage is displayed automatically when all questions are answered. Click **Try again** to restart. Applies to lesson quizzes, digitized past papers and mock exams, while the exam-only source restriction on lesson quizzes is retained.
+
+## Question Bank update (22 December 2026)
+
+A new **Question Bank** navigation item and Dashboard shortcut now open all **147 existing questions**: **50 past-exam questions** and **97 lecture/section practice questions**. Filter by any of the 10 lessons, question source, or answer status; search question text and answer choices; shuffle the order; and page through 10 questions at a time. Each multiple-choice answer is checked **immediately** with the right answer and explanation. Bank progress is saved locally and independent of the lesson quizzes, past-paper sets, and mock exams. The Reset bank progress button never resets other exam scores.
+
+**Important:** Questions after each lecture are **still only from past exams**. The new bank explicitly labels lecture practice separately from past exams, and does not add practice problems to lesson-end quizzes.

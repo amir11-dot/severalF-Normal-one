@@ -14,3 +14,5 @@ Each option is checked instantly: correct/incorrect, correct choice and explanat
 Browser storage keeps your results on that browser/device. No login or server-side sync.
 
 Updated from Section 1 and Week 1–8 source PDFs, 64 new MCQs; see CONTENT_COVERAGE.md.
+
+QUESTION BANK: Open the new Question Bank sidebar link. It contains 147 questions, filterable by lesson, past exam vs lecture practice, and correct/incorrect/unanswered status. Answers are marked instantly. The questions after lessons remain past-exam only.
