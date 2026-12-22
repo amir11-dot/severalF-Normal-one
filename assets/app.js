@@ -4,7 +4,9 @@ const $=id=>document.getElementById(id);
 const app=$('app');
 const lessons=DB.lessons;
 const byId=Object.fromEntries(lessons.map(x=>[x.id,x]));
-const qBy=id=>DB.questions.filter(q=>q.topic===id);
+// Lesson-end quizzes contain only questions traced to an uploaded past exam paper.
+// Practice questions stay in the bank for the separate mock-exam section.
+const qBy=id=>DB.questions.filter(q=>q.topic===id && q.paper);
 const pastOnly=DB.questions.filter(q=>q.paper);
 const extraOnly=DB.questions.filter(q=>!q.paper);
 const examPapers=DB.papers.filter(p=>pastOnly.some(q=>q.paper===p.id));
@@ -134,6 +136,21 @@ const get=k=>{
     localStorage.setItem(version,'1');
    }
   }
+  // Quizzes used to mix lecture exercises and past-paper questions. Do not keep
+  // submitted/graded status from those longer, differently composed quizzes.
+  if(k.startsWith('attempt:lesson:')){
+   const version='normalone-several:lesson-exam-only-v1:'+k;
+   if(!localStorage.getItem(version)){
+    if(value){
+     const allowed=new Set(DB.questions.filter(q=>q.topic===k.slice('attempt:lesson:'.length)&&q.paper).map(q=>q.id));
+     const answers=Object.fromEntries(Object.entries(value.answers||{}).filter(([id])=>allowed.has(id)));
+     value={answers,submitted:false};
+     localStorage.setItem('normalone-several:'+k,JSON.stringify(value));
+    }
+    localStorage.removeItem('normalone-several:best:lesson:'+k.slice('attempt:lesson:'.length));
+    localStorage.setItem(version,'1');
+   }
+  }
   return value;
  }catch(ex){return null}
 };
@@ -163,21 +180,21 @@ function updateSidebar(){
 const header=(title,desc,tag='SEVERAL VARIABLES')=>`<div class="eyebrow">${e(tag)}</div><h1 class="section-title">${e(title)}</h1><p class="lede">${e(desc)}</p>`;
 const stat=(num,text)=>`<div class="stat"><b>${num}</b><small>${e(text)}</small></div>`;
 function card(l,index){
- const q=qBy(l.id),pc=pastOnly.filter(x=>x.topic===l.id).length;
- return `<article class="lesson-card"><div class="card-top"><span>LESSON ${String(index+1).padStart(2,'0')}</span><span>${attempt('lesson:'+l.id).submitted?'<b class="done-symbol">✓ FINISHED</b>':'RULES + QUIZ'}</span></div><h3>${e(l.title)}</h3><p>${e(l.skills.slice(0,2).join(' · '))}</p><div class="card-foot"><span>${DB.rules[l.id].core.length+DB.rules[l.id].key.length} rules · ${q.length} questions (${pc} past)</span><a href="#/lesson/${l.id}">Open lesson →</a></div></article>`;
+ const q=qBy(l.id);
+ return `<article class="lesson-card"><div class="card-top"><span>LESSON ${String(index+1).padStart(2,'0')}</span><span>${attempt('lesson:'+l.id).submitted?'<b class="done-symbol">✓ FINISHED</b>':'RULES + EXAM QUIZ'}</span></div><h3>${e(l.title)}</h3><p>${e(l.skills.slice(0,2).join(' · '))}</p><div class="card-foot"><span>${DB.rules[l.id].core.length+DB.rules[l.id].key.length} rules · ${q.length} past-exam ${q.length===1?'question':'questions'}</span><a href="#/lesson/${l.id}">Open lesson →</a></div></article>`;
 }
 function home(){
- app.innerHTML=`<section class="hero"><div><div class="eyebrow">MATHEMATICS 3 / PART ONE</div><h1>Normal One.<br>Several Variables.</h1><div class="slogan-home" lang="ar" dir="rtl">يارب نعدي والزمالك ياخد السادسه</div><p>Only the rules you need, followed by digital questions. No long lesson explanations or PDF links.</p><div class="hero-actions"><a href="#/lessons" class="btn light">Browse all 10 lessons</a><a href="#/past-exams" class="btn light">Digital past exams</a></div></div><div class="hero-progress"><strong>${currentCourseProgress()}%</strong><small>LESSONS COMPLETED</small></div></section>
- <section class="stats">${stat(String(lessons.length),'Several Variables lectures')}${stat(String(pastOnly.length),'Digitized past-paper questions')}${stat(String(extraOnly.length),'Lecture-based questions')}${stat(String(examPapers.length+2),'Digital exam sets')}</section>
- <div class="head-row"><div><h2>Rules → Questions</h2><p class="subtle">Select a lecture. Each page has formulas and then a graded quiz.</p></div><a href="#/lessons" class="tiny-link">All lesson names →</a></div>
+ app.innerHTML=`<section class="hero"><div><div class="eyebrow">MATHEMATICS 3 / PART ONE</div><h1>Normal One.<br>Several Variables.</h1><div class="slogan-home" lang="ar" dir="rtl">يارب نعدي والزمالك ياخد السادسه</div><p>Only the rules you need, followed exclusively by real past-exam questions. No lecture-practice questions in lesson quizzes.</p><div class="hero-actions"><a href="#/lessons" class="btn light">Browse all 10 lessons</a><a href="#/past-exams" class="btn light">Digital past exams</a></div></div><div class="hero-progress"><strong>${currentCourseProgress()}%</strong><small>LESSONS COMPLETED</small></div></section>
+ <section class="stats">${stat(String(lessons.length),'Several Variables lectures')}${stat(String(pastOnly.length),'Digitized past-paper questions')}${stat(String(extraOnly.length),'Separate mock-exam practice items')}${stat(String(examPapers.length+2),'Digital exam sets')}</section>
+ <div class="head-row"><div><h2>Rules → Past-exam questions</h2><p class="subtle">Select a lecture. Its formula sheet is followed only by past-paper questions.</p></div><a href="#/lessons" class="tiny-link">All lesson names →</a></div>
  <div class="lesson-grid">${lessons.map(card).join('')}</div>
  <div class="alert"><strong>How grading works:</strong> choose one answer for every question and submit when you're finished. Your score and explanations appear only after submission. Past-paper years are shown when identified in the original uploads.</div>`;
  $('breadcrumb').textContent='Overview / Several Variables';
 }
 function lessonsIndex(){
- app.innerHTML=header('Lesson names','All 10 Several Variables lectures. Open any lesson to see the rules and solve its quiz.','COURSE CONTENTS')+
+ app.innerHTML=header('Lesson names','All 10 Several Variables lectures. Open any lesson to see its rules and a quiz drawn only from past exam papers.','COURSE CONTENTS')+
  `<input class="search-input" id="lesson-search" placeholder="Find a lesson: Green, spherical, Stokes…" aria-label="Search lesson names">
- <div class="lesson-index" id="lesson-list">${lessons.map((l,i)=>`<a class="index-row" href="#/lesson/${l.id}" data-search="${e((l.title+' '+l.skills.join(' ')).toLowerCase())}"><span class="index-n">${String(i+1).padStart(2,'0')}</span><span><strong>${e(l.title)}</strong><small>${DB.rules[l.id].core.length+DB.rules[l.id].key.length} rules · ${qBy(l.id).length} digital questions</small></span><span class="index-right">${attempt('lesson:'+l.id).submitted?'✓ Completed':'Open →'}</span></a>`).join('')}</div>`;
+ <div class="lesson-index" id="lesson-list">${lessons.map((l,i)=>`<a class="index-row" href="#/lesson/${l.id}" data-search="${e((l.title+' '+l.skills.join(' ')).toLowerCase())}"><span class="index-n">${String(i+1).padStart(2,'0')}</span><span><strong>${e(l.title)}</strong><small>${DB.rules[l.id].core.length+DB.rules[l.id].key.length} rules · ${qBy(l.id).length} past-exam ${qBy(l.id).length===1?'question':'questions'}</small></span><span class="index-right">${attempt('lesson:'+l.id).submitted?'✓ Completed':'Open →'}</span></a>`).join('')}</div>`;
  $('breadcrumb').textContent='Courses / Lesson names';
 }
 function ruleSheet(l){
@@ -186,7 +203,7 @@ function ruleSheet(l){
  <div class="formula-grid">${r.core.map((x,i)=>`<div class="formula-card"><div class="formula-top"><span class="formula-index">${String(i+1).padStart(2,'0')}</span><h3>${e(x.title)}</h3></div><div class="formula-view" title="Selectable mathematics — not an image">${x.mathml}</div><div class="math-hint" hidden>↔ Scroll to see the complete formula</div><div class="tip"><strong>Apply / remember: </strong>${e(x.tip)}${x.sourceRef?`<div class="rule-origin">${e(x.sourceRef)}</div>`:''}</div></div>`).join('')}</div>
  <h3 class="rules-title">Conditions, special cases &amp; exam rules</h3>
  <div class="rule-list">${r.key.map(x=>`<div class="rule-row"><strong>${e(x.title)}</strong><span>${mathify(x.text)}${x.sourceRef?`<small class="rule-origin">${e(x.sourceRef)}</small>`:''}</span></div>`).join('')}</div>
- <div class="rule-footer"><strong>Ready?</strong> The quiz below contains lecture practice and digitized exam questions. Your correct answers stay hidden until submission.</div></section>`;
+ <div class="rule-footer"><strong>Ready?</strong> The quiz below contains only digitized questions from past exam papers. The correct answers stay hidden until submission.</div></section>`;
 }
 function renderQuestions(scope,qs){
  const st=attempt(scope),count=qs.filter(q=>st.answers[q.id]!==undefined).length,completed=st.submitted;
@@ -201,10 +218,10 @@ function renderQuestions(scope,qs){
  return `<div class="quiz-progress" id="quiz-progress"><div class="quiz-progress-line"><span>${completed?'Submitted':`Answered ${count} of ${qs.length}`}</span><span>${completed?`${correct}/${qs.length} correct`:`${Math.round(count/Math.max(qs.length,1)*100)}% complete`}</span></div><div class="progress-track"><span style="width:${completed?100:Math.round(count/Math.max(qs.length,1)*100)}%"></span></div></div>${result}<div class="question-list">${rows}</div><div class="submit-row">${completed?`<span class="muted">Your exam was submitted. Corrections are visible above.</span><button type="button" class="btn outline" data-retake="${e(scope)}">↻ Try again</button>`:`<span class="muted" id="submit-note">Answer every question before submitting. Nothing is graded until you submit.</span><button type="button" class="btn main" data-submit="${e(scope)}" ${count<qs.length?'disabled':''}>Submit answers &amp; show grade →</button>`}</div>`;
 }
 function lesson(id){
- const l=byId[id];if(!l){home();return}const i=lessons.indexOf(l),qs=qBy(id),p=pastOnly.filter(q=>q.topic===id).length;
+ const l=byId[id];if(!l){home();return}const i=lessons.indexOf(l),qs=qBy(id);
  app.innerHTML=`<a class="floating-back" href="#/lessons">← All lesson names</a><section class="banner"><div><div class="eyebrow">SEVERAL VARIABLES · LESSON ${String(i+1).padStart(2,'0')} / 10</div><h1>${e(l.title)}</h1><p>${e(l.skills.join(' · '))}</p></div><div class="banner-links"><a href="#rules" data-jump="rules">Rules ↓</a><a href="#quiz" data-jump="quiz">Questions ↓</a></div></section>
  ${ruleSheet(l)}
- <section class="white-panel" id="quiz"><div class="section-head"><div><div class="eyebrow">SECTION 02 / AFTER THE RULES</div><h2>Lesson quiz</h2><p>${qs.length} digital questions · ${p} from previous exams, ${qs.length-p} lecture-based (including newly digitized Week/Section exercises).</p></div><span class="count-pill">${qs.length} QUESTIONS</span></div><div class="quiz-note">Complete all questions, then click <b>Submit answers</b> to see your grade and solutions. Previous-exam source labels include the year when known.</div>${renderQuestions('lesson:'+id,qs)}</section>
+ <section class="white-panel" id="quiz"><div class="section-head"><div><div class="eyebrow">SECTION 02 / AFTER THE RULES</div><h2>Past-exam lesson quiz</h2><p>${qs.length} ${qs.length===1?'question':'questions'} · All ${qs.length} selected from previous exam papers. No lecture or sheet exercises.</p></div><span class="count-pill">${qs.length} QUESTIONS</span></div><div class="quiz-note">Questions are sourced only from past exam papers. Complete all questions, then click <b>Submit answers</b> for your grade and solutions. Exam years are shown when known.</div>${renderQuestions('lesson:'+id,qs)}</section>
  <div class="action-row"><a class="btn outline" href="#/lessons">← Lesson index</a>${lessons[i+1]?`<a class="btn main" href="#/lesson/${lessons[i+1].id}">Next lesson →</a>`:`<a class="btn main" href="#/mocks">Start Several Variables mock →</a>`}</div>`;
  $('breadcrumb').textContent='Lessons / '+l.title;
 }

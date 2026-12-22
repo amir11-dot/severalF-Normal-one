@@ -21,3 +21,7 @@ Compared all 10 PDF files in the supplied study-notes archive (41 scanned pages 
 - New questions use verified answer keys, with A/B/C/D correct-option positions evenly distributed across the 64 additions (16/16/16/16).
 - Mathematical formula cards are native, readable/selectable MathML. No equation screenshots, third-party fonts, runtime dependencies, or external math libraries.
 - All existing 50 past-paper questions, existing questions, and historical exam/mock routing remain available.
+
+## Lesson-end question policy (updated 22 December 2026)
+
+All **50 past-paper questions** are selected into the quizzes after lessons, grouped by lesson topic. Lecture/Week/Section practice is still retained only for mock practice and is **not displayed after the lessons**. The lesson rules and worked-example concepts remain derived from the ten PDF source files listed above. Exam-paper questions come from the three past-paper sets already in the website question bank, not from the uploaded Week/Section lecture PDFs. The original exam papers and both mock exams are retained.

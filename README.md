@@ -2,7 +2,7 @@
 
 > يارب نعدي والزمالك ياخد السادسه
 
-GitHub Pages-ready static website with 10 lessons (rules & formulas + digital quizzes), 147 quiz questions, three past-exam selections, and two mock exams. Math formulas are **native MathML text**, not pictures. Integral signs and upper/lower bounds are set using real mathematical layout rather than Unicode superscript strings. The original 83 answer keys have been rebalanced across A–D without changing the correct answer text; legacy saved picks are migrated automatically. No build system or external dependencies.
+GitHub Pages-ready static website with 10 lessons (rules & formulas + past-paper-only digital quizzes), 50 past-exam questions distributed across lessons, a separate bank of 97 practice questions for mock exams, three past-exam selections, and two mock exams. Math formulas are **native MathML text**, not pictures. Integral signs and upper/lower bounds are set using real mathematical layout rather than Unicode superscript strings. The original 83 answer keys have been rebalanced across A–D without changing the correct answer text; legacy saved picks are migrated automatically. No build system or external dependencies.
 
 ## Deploy with GitHub Pages
 
@@ -45,6 +45,10 @@ All 83 questions keep their original mathematically correct answer **text**, but
 
 ## Coverage update — 22 December 2026
 
-Compared the uploaded **Section 1, Weeks 1–8, and midterm summary** (41 scanned pages in 10 PDFs) against every lesson. Added 64 checked interactive questions and native MathML formula cards for previously missing topics. The site now contains **147 interactive questions** (97 lecture-based + 50 old exam questions). Formula cards and questions are text/MathML, never images. Source page labels are displayed for new material. Read `CONTENT_COVERAGE.md` for a per-PDF audit.
+Compared the uploaded **Section 1, Weeks 1–8, and midterm summary** (41 scanned pages in 10 PDFs) against every lesson. Added 64 checked interactive questions and native MathML formula cards for previously missing topics. The site retains **147 interactive questions in its question bank** (97 lecture-based practice + 50 digitized past-exam questions). **Only the 50 past-exam questions appear in lesson-end quizzes**; lecture practice stays separate in the mock-exam bank. Formula cards and questions are text/MathML, never images. Source page labels are displayed for new material. Read `CONTENT_COVERAGE.md` for a per-PDF audit.
 
 **Scope note:** Pages 3–4 of the midterm summary switch to Ordinary Differential Equations and Laplace transforms, unrelated to the Several Variables course. These were intentionally not inserted into this Several-only site.
+
+## Lesson quizzes: past exams only — 22 December 2026
+
+The quiz after each lesson now filters for questions attributed to digitized past exam papers (`q.paper`). No source-derived lecture or sheet questions appear after a lesson, although 97 of them remain in the database for the separate mock-exam practice section. Formula sheets and the existing past exams/mock exams have not been removed. Every lesson has at least one prior-exam question, with distribution from 1 to 13 questions per lesson. Previously submitted lesson-only attempts are marked unsubmitted once because their original scope contained extra questions; saved answers on exam-sourced questions are retained.
