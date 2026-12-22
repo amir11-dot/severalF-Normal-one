@@ -53,6 +53,18 @@ function readIntegral(text,at){
   lower=text[j++];
   return {end:j,html:readableIntegral(symbol,lower,null)};
  }
+ // Read typeset bounds from sources: ∫_(x²)^x or ∫_y^(√y).
+ if(text[j]==='_'){
+  j++;
+  if(text[j]==='('){const stop=text.indexOf(')',j+1);if(stop>=0){lower=text.slice(j+1,stop);j=stop+1;}}
+  else{const m=text.slice(j).match(/^[^\s^,.;∫∮∭∬]+/u);if(m){lower=m[0];j+=m[0].length;}}
+  if(text[j]==='^'){
+   j++;
+   if(text[j]==='('){const stop=text.indexOf(')',j+1);if(stop>=0){upper=text.slice(j+1,stop);j=stop+1;}}
+   else{const m=text.slice(j).match(/^[^\s,.;∫∮∭∬]+/u);if(m){upper=m[0];j+=m[0].length;}}
+  }
+  return {end:j,html:readableIntegral(symbol,lower,upper)};
+ }
  if(lowerSet.has(text[j])){
   while(lowerSet.has(text[j]))lower=(lower||'')+lowerChar[text[j++]];
   if(text.startsWith('^(',j)){
@@ -63,6 +75,7 @@ function readIntegral(text,at){
    if(j>start)upper=text.slice(start,j);
   }else{
    while(upperSet.has(text[j]))upper=(upper||'')+upperChar[text[j++]];
+   if(text[j]==='∞')upper=(upper||'')+text[j++];
    if(text[j]==='π' && (upper===null||/^\d+$/u.test(upper)))upper=(upper||'')+text[j++];
    if(text[j]==='θ' && upper!==null && /(?:sin|cos)$/u.test(upper))upper+=text[j++];
    if(text[j]==='π' && upper!==null && /(?:sin|cos)$/u.test(upper))upper+=text[j++];
@@ -131,12 +144,12 @@ const doneCount=()=>lessons.filter(l=>attempt('lesson:'+l.id).submitted).length;
 const scopeQuestions=(scope)=>{
  if(scope.startsWith('lesson:'))return qBy(scope.slice(7));
  if(scope.startsWith('past:'))return pastOnly.filter(q=>q.paper===scope.slice(5));
- if(scope==='mock:a')return lessons.flatMap(l=>extraOnly.filter(q=>q.topic===l.id).slice(0,2));
- if(scope==='mock:b')return lessons.flatMap(l=>[...extraOnly.filter(q=>q.topic===l.id).slice(-1),...pastOnly.filter(q=>q.topic===l.id).slice(0,1)]);
+ if(scope==='mock:a')return lessons.flatMap(l=>{const qs=extraOnly.filter(q=>q.topic===l.id);return (qs.filter(q=>!q.id.startsWith('source-2026-')).slice(0,2).length>=2?qs.filter(q=>!q.id.startsWith('source-2026-')):qs).slice(0,2)});
+ if(scope==='mock:b')return lessons.flatMap(l=>{const qs=extraOnly.filter(q=>q.topic===l.id);return [...(qs.filter(q=>!q.id.startsWith('source-2026-')).slice(-1).length?qs.filter(q=>!q.id.startsWith('source-2026-')).slice(-1):qs.slice(-1)),...pastOnly.filter(q=>q.topic===l.id).slice(0,1)]});
  return [];
 };
 const scopeLabel=scope=>scope.startsWith('lesson:')?'Lesson quiz':scope.startsWith('past:')?'Digital past exam':'Several Variables mock exam';
-const sourceTag=q=>q.paper?`${q.year==='Year not shown'?'Year not shown':q.year} · ${q.number||'Exam question'}`:'Lecture practice';
+const sourceTag=q=>q.paper?`${q.year==='Year not shown'?'Year not shown':q.year} · ${q.number||'Exam question'}`:(q.sourceRef||'Lecture practice');
 const currentCourseProgress=()=>Math.round(doneCount()/lessons.length*100);
 function updateSidebar(){
  $('lesson-links').innerHTML=lessons.map((l,i)=>`<a href="#/lesson/${l.id}" data-lesson="${l.id}"><span class="number">${String(i+1).padStart(2,'0')}</span><span>${e(l.title)}</span>${attempt('lesson:'+l.id).submitted?'<span class="check">✓</span>':''}</a>`).join('');
@@ -155,7 +168,7 @@ function card(l,index){
 }
 function home(){
  app.innerHTML=`<section class="hero"><div><div class="eyebrow">MATHEMATICS 3 / PART ONE</div><h1>Normal One.<br>Several Variables.</h1><div class="slogan-home" lang="ar" dir="rtl">يارب نعدي والزمالك ياخد السادسه</div><p>Only the rules you need, followed by digital questions. No long lesson explanations or PDF links.</p><div class="hero-actions"><a href="#/lessons" class="btn light">Browse all 10 lessons</a><a href="#/past-exams" class="btn light">Digital past exams</a></div></div><div class="hero-progress"><strong>${currentCourseProgress()}%</strong><small>LESSONS COMPLETED</small></div></section>
- <section class="stats">${stat('10','Several Variables lectures')}${stat('50','Digitized past-paper questions')}${stat('33','Lecture-based questions')}${stat('5','Digital exam sets')}</section>
+ <section class="stats">${stat(String(lessons.length),'Several Variables lectures')}${stat(String(pastOnly.length),'Digitized past-paper questions')}${stat(String(extraOnly.length),'Lecture-based questions')}${stat(String(examPapers.length+2),'Digital exam sets')}</section>
  <div class="head-row"><div><h2>Rules → Questions</h2><p class="subtle">Select a lecture. Each page has formulas and then a graded quiz.</p></div><a href="#/lessons" class="tiny-link">All lesson names →</a></div>
  <div class="lesson-grid">${lessons.map(card).join('')}</div>
  <div class="alert"><strong>How grading works:</strong> choose one answer for every question and submit when you're finished. Your score and explanations appear only after submission. Past-paper years are shown when identified in the original uploads.</div>`;
@@ -169,10 +182,10 @@ function lessonsIndex(){
 }
 function ruleSheet(l){
  const r=DB.rules[l.id];
- return `<section class="white-panel" id="rules"><div class="section-head"><div><div class="eyebrow">SECTION 01 / FORMULA SHEET</div><h2>Rules &amp; formulas</h2><p>Rules extracted from the uploaded lecture material. No lesson narrative.</p></div><span class="count-pill">${r.core.length+r.key.length} KEY RULES</span></div>
- <div class="formula-grid">${r.core.map((x,i)=>`<div class="formula-card"><div class="formula-top"><span class="formula-index">${String(i+1).padStart(2,'0')}</span><h3>${e(x.title)}</h3></div><div class="formula-view" title="Selectable mathematics — not an image">${x.mathml}</div><div class="math-hint" hidden>↔ Scroll to see the complete formula</div><div class="tip"><strong>Apply / remember: </strong>${e(x.tip)}</div></div>`).join('')}</div>
+ return `<section class="white-panel" id="rules"><div class="section-head"><div><div class="eyebrow">SECTION 01 / FORMULA SHEET</div><h2>Rules &amp; formulas</h2><p>Rules and worked-example ideas checked against the uploaded handwritten notes. No long summaries.</p><p class="source-notes"><b>Mapped sources:</b> ${e(l.sourceNotes||'Existing lesson')}</p></div><span class="count-pill">${r.core.length+r.key.length} KEY RULES</span></div>
+ <div class="formula-grid">${r.core.map((x,i)=>`<div class="formula-card"><div class="formula-top"><span class="formula-index">${String(i+1).padStart(2,'0')}</span><h3>${e(x.title)}</h3></div><div class="formula-view" title="Selectable mathematics — not an image">${x.mathml}</div><div class="math-hint" hidden>↔ Scroll to see the complete formula</div><div class="tip"><strong>Apply / remember: </strong>${e(x.tip)}${x.sourceRef?`<div class="rule-origin">${e(x.sourceRef)}</div>`:''}</div></div>`).join('')}</div>
  <h3 class="rules-title">Conditions, special cases &amp; exam rules</h3>
- <div class="rule-list">${r.key.map(x=>`<div class="rule-row"><strong>${e(x.title)}</strong><span>${mathify(x.text)}</span></div>`).join('')}</div>
+ <div class="rule-list">${r.key.map(x=>`<div class="rule-row"><strong>${e(x.title)}</strong><span>${mathify(x.text)}${x.sourceRef?`<small class="rule-origin">${e(x.sourceRef)}</small>`:''}</span></div>`).join('')}</div>
  <div class="rule-footer"><strong>Ready?</strong> The quiz below contains lecture practice and digitized exam questions. Your correct answers stay hidden until submission.</div></section>`;
 }
 function renderQuestions(scope,qs){
@@ -191,7 +204,7 @@ function lesson(id){
  const l=byId[id];if(!l){home();return}const i=lessons.indexOf(l),qs=qBy(id),p=pastOnly.filter(q=>q.topic===id).length;
  app.innerHTML=`<a class="floating-back" href="#/lessons">← All lesson names</a><section class="banner"><div><div class="eyebrow">SEVERAL VARIABLES · LESSON ${String(i+1).padStart(2,'0')} / 10</div><h1>${e(l.title)}</h1><p>${e(l.skills.join(' · '))}</p></div><div class="banner-links"><a href="#rules" data-jump="rules">Rules ↓</a><a href="#quiz" data-jump="quiz">Questions ↓</a></div></section>
  ${ruleSheet(l)}
- <section class="white-panel" id="quiz"><div class="section-head"><div><div class="eyebrow">SECTION 02 / AFTER THE RULES</div><h2>Lesson quiz</h2><p>${qs.length} digital questions · ${p} from previous exams, ${qs.length-p} lecture-based.</p></div><span class="count-pill">${qs.length} QUESTIONS</span></div><div class="quiz-note">Complete all questions, then click <b>Submit answers</b> to see your grade and solutions. Previous-exam source labels include the year when known.</div>${renderQuestions('lesson:'+id,qs)}</section>
+ <section class="white-panel" id="quiz"><div class="section-head"><div><div class="eyebrow">SECTION 02 / AFTER THE RULES</div><h2>Lesson quiz</h2><p>${qs.length} digital questions · ${p} from previous exams, ${qs.length-p} lecture-based (including newly digitized Week/Section exercises).</p></div><span class="count-pill">${qs.length} QUESTIONS</span></div><div class="quiz-note">Complete all questions, then click <b>Submit answers</b> to see your grade and solutions. Previous-exam source labels include the year when known.</div>${renderQuestions('lesson:'+id,qs)}</section>
  <div class="action-row"><a class="btn outline" href="#/lessons">← Lesson index</a>${lessons[i+1]?`<a class="btn main" href="#/lesson/${lessons[i+1].id}">Next lesson →</a>`:`<a class="btn main" href="#/mocks">Start Several Variables mock →</a>`}</div>`;
  $('breadcrumb').textContent='Lessons / '+l.title;
 }

@@ -1,6 +1,6 @@
 Normal One — Several Variables
 
-10 lecture rule sheets and interactive quizzes, 83 digital questions and five digital exam sets.
+10 lecture rule sheets and interactive quizzes, 147 digital questions and five digital exam sets.
 30 formula relationships are native selectable MathML text, NOT images.
 
 OPEN OFFLINE:
@@ -12,3 +12,5 @@ Your host will provide a public URL after upload; it has not been published by C
 
 Each quiz reveals scores, correct answers and explanations only after submission.
 Browser storage keeps your results on that browser/device. No login or server-side sync.
+
+Updated from Section 1 and Week 1–8 source PDFs, 64 new MCQs; see CONTENT_COVERAGE.md.

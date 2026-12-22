@@ -58,3 +58,6 @@
  .choice-content{font-size:12.5px;}
 }
 
+
+/* Notes-to-lesson provenance for the updated uploaded source pack */
+.source-notes{margin-top:8px!important;font-size:11.5px!important;color:#566783!important;line-height:1.6}.rule-origin{display:block;margin-top:7px;color:#7967a6;font-size:10px;letter-spacing:.1px}.rule-row .rule-origin{font-weight:600}.formula-view math{max-width:none;flex:none;font-size:1.08rem}.formula-view mtext{font-family:inherit}.source-tag{max-width:56%;text-align:right;overflow-wrap:anywhere}.rule-row span{min-width:0;overflow-wrap:anywhere}@media (max-width:680px){.source-tag{max-width:52%}.formula-view math{font-size:.98rem}}

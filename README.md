@@ -2,7 +2,7 @@
 
 > يارب نعدي والزمالك ياخد السادسه
 
-GitHub Pages-ready static website with 10 lessons (rules & formulas + digital quizzes), 83 quiz questions, three past-exam selections, and two mock exams. Math formulas are **native MathML text**, not pictures. Integral signs and upper/lower bounds are set using real mathematical layout rather than Unicode superscript strings. All 83 answer keys have been rebalanced across A–D without changing the correct answer text; legacy saved picks are migrated automatically. No build system or external dependencies.
+GitHub Pages-ready static website with 10 lessons (rules & formulas + digital quizzes), 147 quiz questions, three past-exam selections, and two mock exams. Math formulas are **native MathML text**, not pictures. Integral signs and upper/lower bounds are set using real mathematical layout rather than Unicode superscript strings. The original 83 answer keys have been rebalanced across A–D without changing the correct answer text; legacy saved picks are migrated automatically. No build system or external dependencies.
 
 ## Deploy with GitHub Pages
 
@@ -24,6 +24,7 @@ normal-one/
 │   ├── content.js
 │   └── app.js
 ├── .nojekyll
+├── CONTENT_COVERAGE.md
 └── README.md
 ```
 
@@ -41,3 +42,9 @@ Student scores are stored in browser local storage, separately on each browser/d
 ## Answer distribution and scoring
 
 All 83 questions keep their original mathematically correct answer **text**, but the A/B/C/D positions are now balanced (A:21, B:21, C:21, D:20). Every quiz, past paper and mock exam was checked by automatically selecting all correct options and verifying a 100% grade. Existing saved answers from the original site's A-D order are converted to the new order when opened.
+
+## Coverage update — 22 December 2026
+
+Compared the uploaded **Section 1, Weeks 1–8, and midterm summary** (41 scanned pages in 10 PDFs) against every lesson. Added 64 checked interactive questions and native MathML formula cards for previously missing topics. The site now contains **147 interactive questions** (97 lecture-based + 50 old exam questions). Formula cards and questions are text/MathML, never images. Source page labels are displayed for new material. Read `CONTENT_COVERAGE.md` for a per-PDF audit.
+
+**Scope note:** Pages 3–4 of the midterm summary switch to Ordinary Differential Equations and Laplace transforms, unrelated to the Several Variables course. These were intentionally not inserted into this Several-only site.
