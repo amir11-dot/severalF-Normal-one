@@ -59,27 +59,25 @@ Quizzes now grade each choice immediately. The right answer and explanation appe
 
 ## Question Bank update (22 December 2026)
 
-A new **Question Bank** navigation item and Dashboard shortcut now open all **147 existing questions**: **50 past-exam questions** and **97 lecture/section practice questions**. Filter by any of the 10 lessons, question source, or answer status; search question text and answer choices; shuffle the order; and page through 10 questions at a time. Each multiple-choice answer is checked **immediately** with the right answer and explanation. Bank progress is saved locally and independent of the lesson quizzes, past-paper sets, and mock exams. The Reset bank progress button never resets other exam scores.
+A new **Question Bank** navigation item and Dashboard shortcut now open all **147 existing questions**: **50 past-exam questions** and **97 lecture/section practice questions**. Filter by any of the 10 lessons, question source, or answer status; search question text and answer choices; shuffle the order; and page through 15 questions at a time by default. Each multiple-choice answer is checked **immediately** with the right answer and explanation. Bank progress is saved locally and independent of the lesson quizzes, past-paper sets, and mock exams. The Reset bank progress button never resets other exam scores.
 
 **Important:** Questions after each lecture are **still only from past exams**. The new bank explicitly labels lecture practice separately from past exams, and does not add practice problems to lesson-end quizzes.
 
 
-## Question Bank Pro — personalized control update (22 December 2026)
+## Quick-filter Question Bank — latest update (22 December 2026)
 
-The Question Bank has been redesigned with a spacious desktop workspace, responsive mobile filters, a cleaner progress dashboard, and the following **functional controls**:
+The Question Bank now uses a **full-width quick-filter toolbar**, matching the requested simple layout. There is **no separate Question Bank filter sidebar or collapsible advanced filter drawer**. The main course navigation sidebar is unchanged.
 
-- **Select multiple lessons:** check any combination of the 10 lecture topics. Use "Select all" or "Clear all" when building your selection.
-- **Choose question source or exact paper:** all 147 questions, just the 50 past-paper questions, just the 97 practice questions, or one specific digitized exam set.
-- **Filter by performance:** all, unanswered, answered, incorrect, or correct answers.
-- **Save/bookmark questions:** select the star below any question, then use the "Saved questions only" filter to revisit them.
-- **Your own difficulty ratings:** mark individual questions Easy, Medium, or Hard, then filter by your own ratings. These tags are **student-set**, not official exam difficulty classifications.
-- **Search, sort and view:** search question/answer/explanation text; sort by topic, unanswered first, mistakes first, saved first, by exam paper or shuffle; switch between Cards, Compact and one-question-at-a-time Focus views.
-- **Page size:** choose 5, 10, 20, or all matching questions per page (Focus view always shows one).
-- **Custom practice sets:** using the current topic/source/status filters, select 5, 10, 20, 30, or all matching questions. The practice set is a fresh shuffled attempt with instant corrections. You can resume or retry the saved practice set; past responses to those same questions are not locked in the new set.
-- **Retry individual questions** in the normal Question Bank, clear answers for the matching selection, or reset the whole bank without affecting saved bookmarks, ratings, lesson scores, past exams, or mock exams.
+- Five live counters and one-click filters: **All, Unanswered, Correct, Wrong, ★ Saved**.
+- One large search box with a Clear button.
+- Six dropdowns in two desktop rows: **Question source, Lesson, Exam year, Exam / Model, Sort by, Questions per page**.
+- Choose 5, 10, 15 (default), 20, 30 or all questions per page.
+- **Reset filters** (without deleting answers), or **Retry wrong answers** (clears just the wrong Question Bank attempts after confirmation).
+- Below the quick filter, a compact custom-practice builder (5/10/20/30/all matching) and Cards / Compact / Focus layout selector.
+- Per-question bookmarks and personal Easy/Medium/Hard tags are still supported. Personal difficulty tags remain saved and visible on each question, but no longer add an extra sidebar filter.
+- All multiple-choice questions continue to be checked immediately; correct answer and explanation appear with no Submit button.
+- Lesson-end quizzes still use **past exams only**. Existing past-exam and mock-exam sections have not been changed.
 
-The Question Bank's answers are stored in the browser. Custom practice sets store their own attempts; if you answer a previously unanswered question in a practice set, the Bank also records that first answer. Previously recorded Bank answers are preserved when you retry a question in a practice set. Bookmarks and personal difficulty tags persist on the same browser/device.
+Exam years are taken from the source question metadata; an undated paper remains "Year not shown" rather than having a year guessed from its file name. The bank retains **147 total questions: 50 past-exam questions + 97 practice questions**.
 
-On phones, tap **Show filters** to reveal the filtering controls. Everything works without a backend, account, API, or build step. The website in `index.html` is a self-contained version; the `assets/` files are the editable source copies. **Replace `index.html` as well as the assets when updating GitHub Pages.**
-
-The questions themselves, the source labels, the after-lesson past-exam-only rule, the digitized exams, and the mock exams are preserved unchanged.
+The Question Bank's saved results, bookmark status, personal difficulty ratings, and previous practice sets persist in the **same browser** using local storage. `index.html` is a fully self-contained deployable website; `assets/` has matching editable source copies.

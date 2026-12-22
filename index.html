@@ -219,6 +219,52 @@
 .qb-header-actions{display:flex;align-items:center;gap:5px}.qb-control-title .qb-filter-toggle{display:none}
 @media(max-width:600px){.qb-control-panel:not(.open) .qb-control-body,.qb-control-panel:not(.open) .qb-filter-footer{display:none}.qb-control-title .qb-filter-toggle{display:inline-block;background:#6853c9;color:white;border-color:#6853c9}.qb-control-panel.open .qb-control-body{display:grid}}
 
+
+/* Normal One | quick-filter question bank: single full-width toolbar, no filter sidebar. */
+.qb-quick-panel{background:#fff;border:1px solid #e2e7f0;border-radius:18px;padding:29px 30px 22px;box-shadow:0 8px 22px #1e2b4907}
+.qb-simple-eyebrow{font-size:11px;font-weight:850;letter-spacing:1.9px;color:#7761d5}
+.qb-simple-header h1{font-size:30px;line-height:1.25;font-weight:850;letter-spacing:-1.15px;color:#1c2539;margin:8px 0 10px}
+.qb-simple-header p{font-size:13px;color:#778397;margin:0 0 26px;line-height:1.7}
+.qb-status-strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:23px}
+.qb-status-strip button{min-width:0;min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f9fafc;border:1px solid #e2e7ef;border-radius:13px;padding:13px 15px;text-align:left;color:#56637a;font-weight:760;font-size:12px;transition:background .15s,border-color .15s,box-shadow .15s}
+.qb-status-strip button strong{font-size:21px;color:#202943;letter-spacing:-.5px;font-weight:850}
+.qb-status-strip button:hover{border-color:#b8a7ee;background:#f6f3ff}
+.qb-status-strip button.active{background:#f1edfc;border-color:#8068db;color:#5b45b2;box-shadow:inset 0 0 0 1px #8068db30}
+.qb-status-strip button.active strong{color:#6049bc}
+.qb-simple-search{margin-bottom:17px}
+.qb-simple-search>label{font-weight:800;font-size:12px;color:#3b4962;display:block;margin-bottom:8px}
+.qb-search-input{height:53px;border:1px solid #dfe5ef;border-radius:11px;display:flex;align-items:center;gap:12px;background:white;padding:0 11px 0 16px;transition:border-color .18s,box-shadow .18s}
+.qb-search-input:focus-within{border-color:#8e76dc;box-shadow:0 0 0 3px #8e76dc1b}
+.qb-search-input>span{font-size:23px;color:#8b7cad;flex:none;line-height:1}
+.qb-search-input input{border:0;outline:0;min-width:0;flex:1;height:100%;font-size:12.5px;color:#293248;background:transparent}
+.qb-search-input input:focus-visible{outline:0}
+.qb-search-input input::placeholder{color:#98a3b4}
+.qb-search-input button{border:0;border-radius:7px;background:#f4f5f9;color:#6a7589;padding:8px 11px;font-size:11px;font-weight:800}
+.qb-filter-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 17px;padding:20px 0 19px;border-top:1px solid #edf0f4;border-bottom:1px solid #edf0f4}
+.qb-filter-grid .qb-field{margin:0}
+.qb-filter-grid .qb-field>span{font-size:11px;font-weight:820;margin:0 0 7px;color:#56627a}
+.qb-filter-grid .qb-field select{font-size:12px;font-weight:670;color:#47546d;min-height:51px;height:51px;border:1px solid #e0e5ee;background:white;padding:10px 12px;border-radius:10px;max-width:100%}
+.qb-filter-bottom{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-top:18px}
+.qb-filter-bottom>strong{font-size:12px;color:#6b53bd}
+.qb-filter-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+.qb-filter-actions button{background:white;border:1px solid #e2e6ee;border-radius:9px;padding:9px 13px;min-height:37px;font-size:11px;color:#505d73;font-weight:800}
+.qb-filter-actions button:hover:not(:disabled){border-color:#a994e6;background:#faf9ff}
+.qb-filter-actions button:disabled{opacity:.45;cursor:not-allowed}
+.qb-mini-tools{display:flex;justify-content:space-between;gap:13px;align-items:center;margin:15px 0 15px;padding:15px 16px;background:#fff;border:1px solid #e2e7f0;border-radius:13px}
+.qb-practice-inline{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+.qb-practice-inline strong{font-size:12px;color:#303a52;margin-right:3px}
+.qb-practice-inline select{padding:9px 11px;min-width:112px;min-height:39px;border:1px solid #e0e5ee;background:white;color:#47546d;border-radius:8px;font-size:11px}
+.qb-practice-inline .qb-build-button{font-size:11px;min-height:39px;padding:8px 14px;box-shadow:none}
+.qb-practice-inline .qb-resume-link{margin:0;padding:5px 0;font-size:11px}
+.qb-mini-tools .qb-view-switch{flex:none}
+.qb-results{padding:22px 25px}
+.qb-results-intro{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px}
+.qb-results-intro h2{margin:3px 0 0;font-size:17px;font-weight:800;color:#293550;letter-spacing:-.3px}
+.qb-results-note{font-size:11px;color:#828da1;text-align:right}
+@media(max-width:1050px){.qb-quick-panel{padding:24px 21px 20px}.qb-status-strip button{padding:11px 10px}.qb-status-strip button strong{font-size:18px}.qb-filter-grid{gap:14px}}
+@media(max-width:760px){.qb-status-strip{display:flex;overflow-x:auto;gap:8px;padding:0 0 9px;scrollbar-width:thin;scroll-snap-type:x proximity}.qb-status-strip button{min-width:143px;scroll-snap-align:start}.qb-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.qb-mini-tools{align-items:stretch;flex-direction:column}.qb-mini-tools .qb-view-switch{align-self:flex-start}.qb-filter-bottom{align-items:flex-start;flex-direction:column}.qb-filter-actions{justify-content:flex-start}}
+@media(max-width:520px){#app{padding:19px 13px 48px}.qb-quick-panel{padding:19px 14px;border-radius:14px}.qb-simple-header h1{font-size:25px}.qb-simple-header p{font-size:12px;margin-bottom:20px}.qb-filter-grid{grid-template-columns:1fr;gap:12px;padding:16px 0}.qb-filter-grid .qb-field select{height:44px;min-height:44px}.qb-status-strip{margin-bottom:18px}.qb-status-strip button{min-width:136px;min-height:54px}.qb-search-input{height:48px;padding-left:10px}.qb-search-input input{font-size:11px}.qb-mini-tools{padding:12px}.qb-practice-inline{align-items:stretch}.qb-practice-inline strong{flex-basis:100%}.qb-filter-actions{width:100%}.qb-filter-actions button{flex:1}.qb-results{padding:13px}.qb-results-intro{align-items:flex-start;flex-direction:column;gap:3px}.qb-results-note{text-align:left}}
+
 </style>
 </head>
 <body>
@@ -259,7 +305,8 @@ const qBy=id=>DB.questions.filter(q=>q.topic===id && q.paper);
 const pastOnly=DB.questions.filter(q=>q.paper);
 const extraOnly=DB.questions.filter(q=>!q.paper);
 const examPapers=DB.papers.filter(p=>pastOnly.some(q=>q.paper===p.id));
-const bankView={topics:new Set(lessons.map(l=>l.id)),source:'all',paper:'all',status:'all',difficulty:'all',saved:false,search:'',sort:'original',page:0,pageSize:10,mode:'cards',sessionCount:10};
+const bankExamYears=[...new Set(pastOnly.map(q=>q.year).filter(Boolean))].sort((a,b)=>(parseInt(b)||0)-(parseInt(a)||0));
+const bankView={topics:new Set(lessons.map(l=>l.id)),source:'all',paper:'all',year:'all',status:'all',difficulty:'all',saved:false,search:'',sort:'original',page:0,pageSize:15,mode:'cards',sessionCount:10};
 const bankQuestionMap=Object.fromEntries(DB.questions.map(q=>[q.id,q]));
 const bankTopicNames=Object.fromEntries(lessons.map((l,i)=>[l.id,`L${String(i+1).padStart(2,'0')} · ${l.title}`]));
 const BANK_ROOT='normalone-several:';
@@ -509,6 +556,7 @@ function bankFilteredQuestions(){
   if(bankView.source==='exam'&&!q.paper)return false;
   if(bankView.source==='practice'&&q.paper)return false;
   if(bankView.paper!=='all'&&q.paper!==bankView.paper)return false;
+  if(bankView.year!=='all'&&q.year!==bankView.year)return false;
   if(bankView.saved&&!saved.has(q.id))return false;
   if(bankView.difficulty!=='all'&&(meta.levels?.[q.id]||'unrated')!==bankView.difficulty)return false;
   const has=hasAnswer(answers,q);
@@ -530,7 +578,8 @@ function bankFilteredQuestions(){
   const order=bankView.randomOrder||DB.questions.map(q=>q.id);
   const positions=new Map(order.map((id,i)=>[id,i]));
   visible.sort((x,y)=>(positions.get(x.id)??1e9)-(positions.get(y.id)??1e9));
- }else if(sort==='unanswered')visible.sort((x,y)=>Number(hasAnswer(answers,x))-Number(hasAnswer(answers,y)));
+ }else if(sort==='newest')visible.sort((x,y)=>(parseInt(y.year)||0)-(parseInt(x.year)||0));
+ else if(sort==='unanswered')visible.sort((x,y)=>Number(hasAnswer(answers,x))-Number(hasAnswer(answers,y)));
  else if(sort==='incorrect')visible.sort((x,y)=>Number(a[y.id]!==undefined&&a[y.id]!==y.answer)-Number(a[x.id]!==undefined&&a[x.id]!==x.answer));
  else if(sort==='saved')visible.sort((x,y)=>Number(saved.has(y.id))-Number(saved.has(x.id)));
  else if(sort==='paper')visible.sort((x,y)=>(x.paper||'zzzzz').localeCompare(y.paper||'zzzzz'));
@@ -545,25 +594,30 @@ function bankProgress(){
 }
 function updateBankStats(){
  const st=bankProgress();
- const elems={'bank-completed':`${st.answered} / ${st.total}`,'bank-correct':String(st.correct),'bank-remaining':String(st.remaining),'bank-saved-total':String(st.saved)};
- for(const [id,value] of Object.entries(elems))if($(id))$(id).textContent=value;
- if($('bank-progress-fill'))$('bank-progress-fill').style.width=`${Math.round(st.answered/Math.max(st.total,1)*100)}%`;
+ const nums={'bank-tab-all':st.total,'bank-tab-unanswered':st.remaining,'bank-tab-correct':st.correct,'bank-tab-incorrect':st.answered-st.correct,'bank-tab-saved':st.saved,'bank-wrong-action-count':st.answered-st.correct};
+ for(const [id,value] of Object.entries(nums))if($(id))$(id).textContent=String(value);
+ const retry=document.querySelector('[data-bank-action="retry-wrong"]');if(retry)retry.disabled=st.answered===st.correct;
+ document.querySelectorAll('[data-bank-quick]').forEach(el=>{
+  const key=el.dataset.bankQuick;
+  const active=key==='saved'?bankView.saved:!bankView.saved&&bankView.status===key;
+  el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active));
+ });
 }
 function syncBankControls(){
- for(const key of ['source','paper','status','difficulty','search','sort','pageSize','sessionCount']){
-  const el=$('bank-'+(key==='pageSize'?'page-size':key==='sessionCount'?'session-count':key));
-  if(el)el.value=String(bankView[key]);
+ for(const key of ['source','paper','year','sort','pageSize','sessionCount']){
+  const id='bank-'+(key==='pageSize'?'page-size':key==='sessionCount'?'session-count':key);
+  const el=$(id);if(el)el.value=String(bankView[key]);
  }
- if($('bank-saved'))$('bank-saved').checked=bankView.saved;
- document.querySelectorAll('[data-bank-topic]').forEach(el=>el.checked=bankView.topics.has(el.value));
- if($('bank-selected-topics'))$('bank-selected-topics').textContent=`${bankView.topics.size} / ${lessons.length} selected`;
+ if($('bank-lesson'))$('bank-lesson').value=bankView.topics.size===lessons.length?'all':bankView.topics.size===1?[...bankView.topics][0]:'all';
  document.querySelectorAll('[data-bank-view]').forEach(el=>{const active=el.dataset.bankView===bankView.mode;el.classList.toggle('active',active);el.setAttribute('aria-pressed',String(active))});
+ updateBankStats();
 }
 function bankActiveTags(){
  const tags=[];
  if(bankView.topics.size!==lessons.length)tags.push(`${bankView.topics.size} topics`);
  if(bankView.source!=='all')tags.push(bankView.source==='exam'?'Past papers':'Practice only');
  if(bankView.paper!=='all')tags.push(examPapers.find(p=>p.id===bankView.paper)?.title||'Selected paper');
+ if(bankView.year!=='all')tags.push(`Exam year: ${bankView.year}`);
  if(bankView.status!=='all')tags.push(bankView.status.charAt(0).toUpperCase()+bankView.status.slice(1));
  if(bankView.difficulty!=='all')tags.push(`My level: ${bankView.difficulty}`);
  if(bankView.saved)tags.push('Saved only');
@@ -576,32 +630,40 @@ function renderBankResults(){
  const per=bankView.mode==='focus'?1:bankView.pageSize==='all'?Math.max(1,all.length):Number(bankView.pageSize);
  const totalPages=Math.max(1,Math.ceil(all.length/per));
  bankView.page=Math.max(0,Math.min(bankView.page,totalPages-1));
- const begin=bankView.page*per;
- const pageQuestions=all.slice(begin,begin+per);
- const progress=bankProgress(),tags=bankActiveTags();
- root.innerHTML=`<div class="qb-results-top" id="bank-results-heading"><div><div class="qb-results-overline">QUESTION EXPLORER</div><h2>${all.length} ${all.length===1?'question':'questions'} <span>match your selection</span></h2><p>${progress.answered} completed · ${progress.correct} correct · ${progress.saved} saved</p></div><div class="qb-pager-size"><label for="bank-page-size">Questions per page</label><select id="bank-page-size" data-bank-filter="pageSize" ${bankView.mode==='focus'?'disabled':''}><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="all">All</option></select></div></div>
+ const begin=bankView.page*per,pageQuestions=all.slice(begin,begin+per);
+ const matched=$('bank-matched');if(matched)matched.textContent=`${all.length} of ${DB.questions.length} questions match`;
+ const tags=bankActiveTags();
+ root.innerHTML=`<div class="qb-results-intro" id="bank-results-heading"><div><span class="qb-results-overline">QUESTION RESULTS</span><h2>${all.length?`Showing ${begin+1}–${begin+pageQuestions.length} of ${all.length}`:'No matching questions'}</h2></div><span class="qb-results-note">Choose an answer for instant feedback</span></div>
  ${tags.length?`<div class="qb-active-tags">${tags.map(t=>`<span>${e(t)}</span>`).join('')}<button data-bank-action="clear" type="button">Clear filters ×</button></div>`:''}
- ${pageQuestions.length?`<div class="question-list ${bankView.mode==='compact'?'qb-compact':''} ${bankView.mode==='focus'?'qb-focus':''}">${pageQuestions.map((q,i)=>renderQuestionCard('bank',q,begin+i,all.length,attempt('bank'))).join('')}</div>`:'<div class="qb-empty"><span>⌕</span><h3>No questions found</h3><p>Try changing the lesson selection, source, or answer status.</p><button type="button" class="btn outline" data-bank-action="clear">Clear filters</button></div>'}
- ${all.length>per?`<nav class="qb-pagination" aria-label="Question bank pages"><button class="btn outline" type="button" data-bank-page="prev" ${bankView.page===0?'disabled':''}>← Previous</button><div><b>${all.length?`${begin+1}–${begin+pageQuestions.length}`:'0'}</b> of ${all.length} <span class="qb-page-sep">·</span> Page ${bankView.page+1}/${totalPages}</div><button class="btn main" type="button" data-bank-page="next" ${bankView.page===totalPages-1?'disabled':''}>Next →</button></nav>`:''}`;
- updateBankStats();syncBankControls();
+ ${pageQuestions.length?`<div class="question-list ${bankView.mode==='compact'?'qb-compact':''} ${bankView.mode==='focus'?'qb-focus':''}">${pageQuestions.map((q,i)=>renderQuestionCard('bank',q,begin+i,all.length,attempt('bank'))).join('')}</div>`:'<div class="qb-empty"><span>⌕</span><h3>No questions found</h3><p>Change the lesson, exam, or search term to see more questions.</p><button type="button" class="btn outline" data-bank-action="clear">Reset filters</button></div>'}
+ ${all.length>per?`<nav class="qb-pagination" aria-label="Question bank pages"><button class="btn outline" type="button" data-bank-page="prev" ${bankView.page===0?'disabled':''}>← Previous</button><div><b>${begin+1}–${begin+pageQuestions.length}</b> of ${all.length} <span class="qb-page-sep">·</span> Page ${bankView.page+1}/${totalPages}</div><button class="btn main" type="button" data-bank-page="next" ${bankView.page===totalPages-1?'disabled':''}>Next →</button></nav>`:''}`;
+ syncBankControls();
 }
 function questionBank(){
  const count=DB.questions.length,stats=bankProgress(),sess=getBankSession();
- app.innerHTML=`<section class="qb-top-banner"><div><span class="qb-eyebrow">NORMAL ONE / SEVERAL VARIABLES</span><h1>Question <em>Bank.</em></h1><p>Make every practice session yours. Filter precisely, save difficult questions, or build a personal quiz—with immediate answer feedback.</p><div class="qb-hero-tags"><span>● ${count} questions</span><span>● ${lessons.length} lessons</span><span>● Instant checking</span></div></div><div class="qb-hero-mark" aria-hidden="true"><span>Q<span>.</span></span><small>YOUR STUDY SPACE</small></div></section>
- <section class="qb-kpis" aria-label="Question bank progress"><article><span>Answered</span><strong id="bank-completed">${stats.answered} / ${count}</strong><div class="progress-track"><span id="bank-progress-fill" style="width:${100*stats.answered/count}%"></span></div></article><article><span>Correct</span><strong id="bank-correct">${stats.correct}</strong><small>First bank attempts</small></article><article><span>Still to do</span><strong id="bank-remaining">${stats.remaining}</strong><small>Available questions</small></article><article><span>Saved for later</span><strong id="bank-saved-total">${stats.saved}</strong><small>Your personal collection</small></article></section>
- <div class="qb-workspace"><aside class="qb-control-panel"><div class="qb-control-title"><div><small>SET UP YOUR PRACTICE</small><h2>Filters</h2></div><div class="qb-header-actions"><button type="button" class="qb-filter-toggle" data-bank-action="toggle-filters" aria-expanded="false">Show filters ▾</button><button type="button" data-bank-action="clear" aria-label="Reset all filters">Reset ↺</button></div></div>
- <div class="qb-control-body"><label class="qb-field"><span>Search question text</span><input id="bank-search" type="search" placeholder="Search by idea, formula or term…" autocomplete="off"></label>
- <div class="qb-field"><div class="qb-label-row"><span>Topics / lectures</span><small id="bank-selected-topics">10 / 10 selected</small></div><div class="qb-topic-actions"><button type="button" data-bank-action="all-topics">Select all</button><button type="button" data-bank-action="none-topics">Clear all</button></div><div class="qb-topic-options" role="group" aria-label="Select lessons">${lessons.map((l,i)=>`<label class="qb-topic-option"><input type="checkbox" data-bank-topic value="${e(l.id)}" checked><span class="qb-topic-index">${String(i+1).padStart(2,'0')}</span><span>${e(l.title)}</span><small>${DB.questions.filter(q=>q.topic===l.id).length}</small></label>`).join('')}</div></div>
- <label class="qb-field"><span>Question source</span><select id="bank-source" data-bank-filter="source"><option value="all">All questions (${count})</option><option value="exam">Past exams (${pastOnly.length})</option><option value="practice">Lecture practice (${extraOnly.length})</option></select></label>
- <label class="qb-field"><span>Exam paper</span><select id="bank-paper" data-bank-filter="paper"><option value="all">Any paper</option>${examPapers.map(p=>`<option value="${e(p.id)}">${e(p.title)} · ${e(p.year)}</option>`).join('')}</select></label>
- <label class="qb-field"><span>Answer status</span><select id="bank-status" data-bank-filter="status"><option value="all">All questions</option><option value="unanswered">Not answered</option><option value="answered">Answered</option><option value="incorrect">My incorrect answers</option><option value="correct">My correct answers</option></select></label>
- <label class="qb-field"><span>My difficulty rating</span><select id="bank-difficulty" data-bank-filter="difficulty"><option value="all">Any difficulty</option><option value="unrated">Not yet rated</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label>
- <label class="qb-toggle"><input type="checkbox" id="bank-saved" data-bank-filter="saved"><span><b>★ Saved questions only</b><small>Your bookmarked questions</small></span></label>
- <label class="qb-field"><span>Sort questions</span><select id="bank-sort" data-bank-filter="sort"><option value="original">Original bank order</option><option value="topic">Group by lesson</option><option value="unanswered">Unanswered first</option><option value="incorrect">Incorrect first</option><option value="saved">Saved first</option><option value="paper">By exam paper</option><option value="random">Random order</option></select></label>
- </div><div class="qb-filter-footer"><button class="qb-muted-btn" data-bank-action="reset-filtered" type="button">Reset answers in current filters</button><button class="qb-danger-btn" data-bank-action="reset" type="button">Reset entire bank progress</button></div></aside>
- <div class="qb-main"><section class="qb-practice-builder"><div class="qb-builder-title"><div class="qb-builder-icon">✦</div><div><h2>Build a practice set</h2><p>Use your selected filters to create a fresh quiz you can retry anytime.</p></div></div><div class="qb-builder-row"><label>Questions <select id="bank-session-count" data-bank-filter="sessionCount"><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="30">30</option><option value="all">All matching</option></select></label><button class="qb-build-button" type="button" data-bank-action="start-session">Start practice →</button></div>${sess?`<a class="qb-resume-link" href="#/bank-session">↗ Resume your previous ${sessionQuestions().length}-question practice set</a>`:''}</section>
- <section class="qb-quick-row"><div><span>QUICK FILTERS</span><button type="button" data-bank-quick="unanswered">Not answered</button><button type="button" data-bank-quick="incorrect">My mistakes</button><button type="button" data-bank-quick="saved">★ Saved</button><button type="button" data-bank-action="shuffle">⇄ Shuffle</button></div><div class="qb-view-switch" role="group" aria-label="Question display style"><button type="button" data-bank-view="cards">Cards</button><button type="button" data-bank-view="compact">Compact</button><button type="button" data-bank-view="focus">Focus</button></div></section>
- <section id="bank-results" class="qb-results" aria-live="polite"></section></div></div>`;
+ const dropdownYears=bankExamYears.map(y=>`<option value="${e(y)}">${e(y==='Year not shown'?'Year not shown':y)}</option>`).join('');
+ app.innerHTML=`<section class="qb-quick-panel" aria-label="Question Bank quick filters">
+  <div class="qb-simple-header"><div class="qb-simple-eyebrow">SEARCH · FILTER · PRACTISE</div><h1>${count} questions in the bank</h1><p>${pastOnly.length} previous-exam questions and ${extraOnly.length} separate practice questions. Answers are checked instantly.</p></div>
+  <div class="qb-status-strip" role="group" aria-label="Filter questions by status">
+   <button type="button" data-bank-quick="all" class="active" aria-pressed="true"><span>All</span><strong id="bank-tab-all">${count}</strong></button>
+   <button type="button" data-bank-quick="unanswered"><span>Unanswered</span><strong id="bank-tab-unanswered">${stats.remaining}</strong></button>
+   <button type="button" data-bank-quick="correct"><span>Correct</span><strong id="bank-tab-correct">${stats.correct}</strong></button>
+   <button type="button" data-bank-quick="incorrect"><span>Wrong</span><strong id="bank-tab-incorrect">${stats.answered-stats.correct}</strong></button>
+   <button type="button" data-bank-quick="saved"><span>★ Saved</span><strong id="bank-tab-saved">${stats.saved}</strong></button>
+  </div>
+  <div class="qb-simple-search"><label for="bank-search">Search questions, answers, formulas or topics</label><div class="qb-search-input"><span aria-hidden="true">⌕</span><input id="bank-search" type="search" placeholder="Try gradient, polar coordinates, 2026, Q2.7…" autocomplete="off"><button type="button" data-bank-action="clear-search">Clear</button></div></div>
+  <div class="qb-filter-grid" aria-label="Quick filter dropdowns">
+   <label class="qb-field"><span>Question source</span><select id="bank-source" data-bank-filter="source"><option value="all">All sources</option><option value="exam">Past exams (${pastOnly.length})</option><option value="practice">Practice questions (${extraOnly.length})</option></select></label>
+   <label class="qb-field"><span>Lesson</span><select id="bank-lesson" data-bank-filter="lesson"><option value="all">All lessons</option>${lessons.map((l,i)=>`<option value="${e(l.id)}">${i+1}. ${e(l.title)}</option>`).join('')}</select></label>
+   <label class="qb-field"><span>Exam year</span><select id="bank-year" data-bank-filter="year"><option value="all">All years</option>${dropdownYears}</select></label>
+   <label class="qb-field"><span>Exam / Model</span><select id="bank-paper" data-bank-filter="paper"><option value="all">All exams</option>${examPapers.map(p=>`<option value="${e(p.id)}">${e(p.title)}</option>`).join('')}</select></label>
+   <label class="qb-field"><span>Sort by</span><select id="bank-sort" data-bank-filter="sort"><option value="original">Original order</option><option value="newest">Newest exam first</option><option value="topic">Group by lesson</option><option value="unanswered">Unanswered first</option><option value="incorrect">Incorrect first</option><option value="saved">Saved first</option><option value="paper">By exam paper</option><option value="random">Random order</option></select></label>
+   <label class="qb-field"><span>Questions per page</span><select id="bank-page-size" data-bank-filter="pageSize"><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="all">All questions</option></select></label>
+  </div>
+  <div class="qb-filter-bottom"><strong id="bank-matched">${count} of ${count} questions match</strong><div class="qb-filter-actions"><button type="button" class="qb-reset-btn" data-bank-action="clear">Reset filters</button><button type="button" class="qb-retry-wrong-btn" data-bank-action="retry-wrong"><span aria-hidden="true">↻</span> Retry wrong answers (<span id="bank-wrong-action-count">${stats.answered-stats.correct}</span>)</button></div></div>
+ </section>
+ <section class="qb-mini-tools" aria-label="Question Bank practice tools"><div class="qb-practice-inline"><strong>Custom practice</strong><select id="bank-session-count" data-bank-filter="sessionCount" aria-label="Custom practice question count"><option value="5">5 questions</option><option value="10">10 questions</option><option value="20">20 questions</option><option value="30">30 questions</option><option value="all">All matching</option></select><button class="qb-build-button" type="button" data-bank-action="start-session">Start practice →</button>${sess?`<a class="qb-resume-link" href="#/bank-session">Resume practice ↗</a>`:''}</div><div class="qb-view-switch" role="group" aria-label="Question display style"><button type="button" data-bank-view="cards">Cards</button><button type="button" data-bank-view="compact">Compact</button><button type="button" data-bank-view="focus">Focus</button></div></section>
+ <section id="bank-results" class="qb-results" aria-live="polite"></section>`;
  syncBankControls();renderBankResults();$('breadcrumb').textContent='Study / Question Bank';
 }
 function bankSession(){
@@ -658,9 +720,11 @@ document.addEventListener('change',ev=>{
  }
  if(ev.target.matches('[data-bank-filter]')){
   const key=ev.target.dataset.bankFilter;
-  bankView[key]=key==='saved'?ev.target.checked:ev.target.value;
-  if(key==='source'&&bankView.source==='practice')bankView.paper='all';
+  if(key==='lesson')bankView.topics=new Set(ev.target.value==='all'?lessons.map(l=>l.id):[ev.target.value]);
+  else bankView[key]=ev.target.value;
+  if(key==='source'&&bankView.source==='practice'){bankView.paper='all';bankView.year='all';}
   if(key==='paper'&&bankView.paper!=='all')bankView.source='exam';
+  if(key==='year'&&bankView.year!=='all')bankView.source='exam';
   if(key==='sort'&&bankView.sort==='random')shuffleBankOrder();
   bankView.page=0;renderBankResults();return;
  }
@@ -730,8 +794,15 @@ const bankPageButton=ev.target.closest('[data-bank-page]');
    bankAction.setAttribute('aria-expanded',String(isOpen));bankAction.textContent=isOpen?'Hide filters ▴':'Show filters ▾';return;
   }
   if(action==='clear'){
-   Object.assign(bankView,{topics:new Set(lessons.map(l=>l.id)),source:'all',paper:'all',status:'all',difficulty:'all',saved:false,search:'',sort:'original',page:0});
+   Object.assign(bankView,{topics:new Set(lessons.map(l=>l.id)),source:'all',paper:'all',year:'all',status:'all',difficulty:'all',saved:false,search:'',sort:'original',page:0});
    questionBank();return;
+  }
+  if(action==='clear-search'){bankView.search='';if($('bank-search'))$('bank-search').value='';bankView.page=0;renderBankResults();return;}
+  if(action==='retry-wrong'){
+   const a=attempt('bank'),wrong=DB.questions.filter(q=>hasAnswer(a,q)&&a.answers[q.id]!==q.answer);
+   if(!wrong.length)return;
+   if(confirm(`Retry your ${wrong.length} incorrect Question Bank answers? Their first bank answers will be cleared.`)){wrong.forEach(q=>delete a.answers[q.id]);put('attempt:bank',a);bankView.page=0;renderBankResults();}
+   return;
   }
   if(action==='all-topics'||action==='none-topics'){
    bankView.topics=new Set(action==='all-topics'?lessons.map(l=>l.id):[]);
